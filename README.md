@@ -26,7 +26,7 @@ To build an image locally, run `cfs build --profile release`. The program is `bu
 
 ## Model verification
 
-The CodeFusion MAX78000 synthesis simulator reproduced all 4,368 test heatmap cells and all 91 frame decisions from the saved integer model. Against the supplied annotations, it classified 82/91 frames correctly, including 81/88 frames labeled with a person. Only three test frames had no person annotation. The test images measure offline performance. Camera scaling, lighting and viewing distance can affect live results.
+On the MAX78000FTHR, all 4,368 heatmap cells and all 91 frame decisions matched the saved integer model when the preprocessed test frames were replayed into accelerator input memory over SWD. The output layer uses bias address zero in quadrant 0. The boot self-test checks that mapping after every reset. Against the supplied annotations, it classified 82/91 frames correctly, including 81/88 frames labeled with a person. Only three test frames had no person annotation. The test images measure offline performance. Camera scaling, lighting and viewing distance can affect live results.
 
 To regenerate the accelerator code from the sibling FOMO repo's EfficientNetV2 checkpoint, run the following in the firmware repo. The first command also creates the boot self-test. The second independently synthesizes and compares each test frame.
 
