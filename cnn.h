@@ -1,8 +1,5 @@
-/******************************************************************************
- *
- * Copyright (C) 2022-2023 Maxim Integrated Products, Inc. (now owned by 
- * Analog Devices, Inc.),
- * Copyright (C) 2023-2024 Analog Devices, Inc.
+/*
+ * Copyright (c) 2019-2025 Analog Devices, Inc. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -15,11 +12,10 @@
  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
  * See the License for the specific language governing permissions and
  * limitations under the License.
- *
- ******************************************************************************/
+ */
 
 /*
- * This header file was automatically generated for the tinyssd_svhn_prior_unload network from a template.
+ * This header file was automatically @generated for the presence network from a template.
  * Please do not edit; instead, edit the template and regenerate.
  */
 
@@ -36,35 +32,27 @@ typedef int16_t q15_t;
 
 /*
   SUMMARY OF OPS
-  Hardware: 200,391,136 ops (199,391,616 macc; 999,520 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 0: 4,906,496 ops (4,731,264 macc; 175,232 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 1: 50,642,048 ops (50,466,816 macc; 175,232 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 2: 25,496,256 ops (25,233,408 macc; 262,848 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 3: 50,554,432 ops (50,466,816 macc; 87,616 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 4: 12,151,296 ops (11,943,936 macc; 207,360 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 5: 11,964,672 ops (11,943,936 macc; 20,736 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 6: 23,929,344 ops (23,887,872 macc; 41,472 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 7 (backbone_conv8): 11,954,304 ops (11,943,936 macc; 10,368 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 8 (backbone_conv9): 759,456 ops (746,496 macc; 12,960 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 9 (backbone_conv10): 152,576 ops (147,456 macc; 5,120 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 10 (conv12_1): 73,984 ops (73,728 macc; 256 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 11 (conv12_2): 9,536 ops (9,216 macc; 320 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 12: 1,492,992 ops (1,492,992 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 13: 373,248 ops (373,248 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 14: 73,728 ops (73,728 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 15: 9,216 ops (9,216 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 16: 4,478,976 ops (4,478,976 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 17: 1,119,744 ops (1,119,744 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 18: 221,184 ops (221,184 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 19: 27,648 ops (27,648 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+  Hardware: 7,147,776 ops (7,067,136 macc; 74,496 comp; 6,144 add; 0 mul; 0 bitwise)
+    Layer 0 (stem): 697,344 ops (663,552 macc; 33,792 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 1 (project1): 393,216 ops (393,216 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 2 (expand2): 1,348,608 ops (1,327,104 macc; 21,504 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 3 (project2): 294,912 ops (294,912 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 4 (skip3): 0 ops (0 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 5 (expand3): 2,663,424 ops (2,654,208 macc; 9,216 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 6 (project3): 294,912 ops (294,912 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 7 (residual3): 6,144 ops (0 macc; 0 comp; 6,144 add; 0 mul; 0 bitwise)
+    Layer 8 (expand4): 672,000 ops (663,552 macc; 8,448 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 9 (project4): 110,592 ops (110,592 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 10 (head): 665,088 ops (663,552 macc; 1,536 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 11 (heatmap): 1,536 ops (1,536 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
 
   RESOURCE USAGE
-  Weight memory: 339,552 bytes out of 442,368 bytes total (77%)
-  Bias memory:   832 bytes out of 2,048 bytes total (41%)
+  Weight memory: 55,168 bytes out of 442,368 bytes total (12.5%)
+  Bias memory:   337 bytes out of 2,048 bytes total (16.5%)
 */
 
 /* Number of outputs for this network */
-#define CNN_NUM_OUTPUTS 192
+#define CNN_NUM_OUTPUTS 24
 
 /* Use this timer to time the inference */
 #define CNN_INFERENCE_TIMER MXC_TMR0
@@ -77,10 +65,9 @@ typedef int16_t q15_t;
 #define SYS_COMPLETE LED_Off(0)
 
 /* Run software SoftMax on unloaded data */
-void softmax_q17p14_q15(const q31_t *vec_in, const uint16_t dim_vec, q15_t *p_out);
+void softmax_q17p14_q15(const q31_t * vec_in, const uint16_t dim_vec, q15_t * p_out);
 /* Shift the input, then calculate SoftMax */
-void softmax_shift_q17p14_q15(q31_t *vec_in, const uint16_t dim_vec, uint8_t in_shift,
-                              q15_t *p_out);
+void softmax_shift_q17p14_q15(q31_t * vec_in, const uint16_t dim_vec, uint8_t in_shift, q15_t * p_out);
 
 /* Stopwatch - holds the runtime when accelerator finishes */
 extern volatile uint32_t cnn_time;
