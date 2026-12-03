@@ -5,12 +5,22 @@
 
 void platform_init(void)
 {
+    LED_Off(LED_GREEN);
     MXC_ICC_Enable(MXC_ICC0);
     MXC_SYS_Clock_Select(MXC_SYS_CLOCK_IPO);
     SystemCoreClockUpdate();
     CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
     DWT->CYCCNT = 0;
     DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
+}
+
+void platform_set_presence(bool present)
+{
+    if (present) {
+        LED_On(LED_GREEN);
+    } else {
+        LED_Off(LED_GREEN);
+    }
 }
 
 void platform_sleep_ms(uint32_t ms)

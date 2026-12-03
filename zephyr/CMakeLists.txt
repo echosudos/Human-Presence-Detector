@@ -12,15 +12,23 @@ set(MSDK_DIR "${default_msdk}" CACHE PATH "CodeFusion MAX SDK")
 set(libraries "${MSDK_DIR}/Libraries")
 set(drivers "${libraries}/MiscDrivers")
 set(camera "${drivers}/Camera")
-target_include_directories(app PRIVATE .. ${camera}
+# A separately exported model can be built without overwriting the default.
+get_filename_component(firmware_root "${CMAKE_CURRENT_SOURCE_DIR}/.." ABSOLUTE)
+set(PRESENCE_MODEL_DIR "${firmware_root}" CACHE PATH "Directory containing the generated detector")
+foreach(file cnn.c cnn.h weights.h sampledata.h model/presence_output.h)
+  if(NOT EXISTS "${PRESENCE_MODEL_DIR}/${file}")
+    message(FATAL_ERROR "Incomplete presence model: missing ${PRESENCE_MODEL_DIR}/${file}")
+  endif()
+endforeach()
+target_include_directories(app PRIVATE ${PRESENCE_MODEL_DIR} .. ${camera}
   ${libraries}/Boards/MAX78000/FTHR_RevA/Include
   ${drivers}/Display ${drivers}/Display/fonts ${drivers}/Touchscreen ${drivers}/PushButton ${drivers}/LED)
 target_compile_definitions(app PRIVATE CAMERA_OV7692)
-target_sources(app PRIVATE ../main.c platform.c cnn_zephyr.c
+target_sources(app PRIVATE ../main.c platform.c ../cnn_runtime.c
   ${camera}/camera.c ${camera}/sccb.c ${camera}/ov7692.c)
 
 # Only the ADI sources need these board hooks. Zephyr owns SysTick and the NVIC.
-set_source_files_properties(${camera}/camera.c cnn_zephyr.c PROPERTIES
+set_source_files_properties(${camera}/camera.c ../cnn_runtime.c PROPERTIES
   COMPILE_DEFINITIONS "MXC_NVIC_SetVector=presence_connect_irq")
 # The SCCB/sensor drivers and the HAL's I2C recovery routine call MXC_Delay.
 # Route every blocking delay through Zephyr so it cannot reprogram SysTick.

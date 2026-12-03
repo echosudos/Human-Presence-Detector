@@ -1,40 +1,44 @@
 # MAX78000FTHR human presence detector
 
-The onboard OV7692 captures a 64×48 RGB565 frame. The MAX78000 CNN accelerator runs the quantized EfficientNetV2 presence model. The firmware reads the largest signed value in its 8×6 heatmap and prints one decision per frame on the Feather serial console at 115200 baud, 8-N-1.
+The Feather captures a frame, scores it with its CNN accelerator, and makes one decision. **Green LED on** means the last camera frame reached the presence threshold. **Green LED off** means an empty decision, startup, or a stopped detector. UART distinguishes those states. The LED holds its state between frames. The application runs under Zephyr on the Cortex-M4.
 
-## Build and flash the Zephyr detector
+## Build, flash and monitor
 
-The RTOS firmware runs on the Feather's Cortex-M4. From the firmware repository, use the Zephyr workspace and Arm toolchain bundled with CodeFusion Studio 2.1.0.
+From the firmware checkout on this computer, run:
 
 ```sh
+cd ~/Documents/COE197/Human-Presence-Detector
 source zephyr/cfs-env.sh
 west build -b max78000fthr/max78000/m4 -d build/rtos zephyr
 ```
 
-Connect the Feather's DAPLink USB port, then flash the new image and open UART.
+This selects the original EfficientNetV2 and your threshold of **70** in a new default build directory. The trained accelerator sources are in Git. Building this image requires CodeFusion Studio 2.1.0 with its Zephyr and MAX SDKs. Python model training and a GPU are only needed for model development. The flash image is `build/rtos/zephyr/zephyr.hex` and the debugger uses `zephyr.elf` beside it.
+
+Connect a data cable to the Feather’s **DAPLink** USB connector. Flash and verify the default build, then open UART.
 
 ```sh
 west flash -d build/rtos --verify
+tio -l
 tio -b 115200 /dev/ttyACM0
 ```
 
-If the port differs, use `cfs ports` to find it. Press RESET with the terminal open. Look for the Zephyr boot banner, then `CNN self-test passed`. The self-test compares all 48 heatmap cells with a stored reference before starting the camera. Aim the lens at yourself, then step out of view. Each frame prints `HUMAN PRESENT` or `NO HUMAN`, the signed peak, and the compiled threshold. Exit tio with Ctrl+T then Q.
+Use the Feather device printed by `tio -l` or `cfs ports` if its name differs. The console uses 115200 baud, 8 data bits, no parity, 1 stop bit and no flow control. Many Linux systems also provide a stable DAPLink name under `/dev/serial/by-id/`.
 
-Change `PRESENCE_THRESHOLD` in `model/presence_output.h` to tune sensitivity. A frame counts as present when its peak is greater than or equal to the threshold. Repeat the build and flash commands after editing it.
+1. Press RESET with tio open. Look for the Zephyr boot banner, the detector name, and `CNN self-test passed`. The startup check runs before the first camera decision.
+2. Aim the onboard camera lens at yourself. A line such as `HUMAN PRESENT  peak=74 threshold=70` should coincide with the green LED turning on. Step away. A line such as `NO HUMAN  peak=23 threshold=70` should turn it off. These numbers illustrate the format.
+3. In tio, press **Ctrl+T**, release, then **?** for help or **q** to quit. To record a session, start it with `tio -b 115200 -L --log-file presence-uart.log /dev/ttyACM0`.
 
-The detector runs in Zephyr's main thread. Camera frame-end and CNN completion interrupts wake it with kernel semaphores. The camera driver captures RGB565 into RAM by DMA. The thread checks that the transfer finished before reading the frame, and sleeps 200 ms between decisions. Zephyr drives the UART and the camera power supply's I²C bus. The generated accelerator code and weights are shared with the MSDK build.
+## Change sensitivity, model or code
 
-The flash image is `build/rtos/zephyr/zephyr.hex`. The ELF with debugging symbols is `build/rtos/zephyr/zephyr.elf`. The original bare-metal firmware can still be built with `cfs build --profile release` and flashed with `cfs run --profile release --monitor --port /dev/ttyACM0`.
+| Task | Where to start |
+| --- | --- |
+| Adjust sensitivity | Edit `PRESENCE_THRESHOLD` in [model/presence_output.h](model/presence_output.h), then repeat the build and flash commands. Lower values admit weaker detections. The valid range is −128 to 127. |
+| Understand or change the decision, LED, camera or UART | Follow one frame through the [firmware walkthrough](docs/firmware.md). It includes the file map, timing, pin behavior, and error messages. |
+| Try the wider EfficientNet, or return to the original | Follow the [model switching guide](docs/models.md). The two Zephyr builds use separate directories. |
+| Train, inspect heatmaps or test personal photos | Open `docs/human-presence.md` in the sibling Faster-Objects-More-Objects-PyTorch repository. |
 
-## Model verification
+Both `west build` and `west flash` remember the model configured in each build directory. Keep `build/rtos` for the default image and `build/rtos-wide` for the candidate. After a shell restart, source `zephyr/cfs-env.sh` again.
 
-With the original MSDK firmware on the MAX78000FTHR, all 4,368 heatmap cells and all 91 frame decisions matched the saved integer model when the preprocessed test frames were replayed into accelerator input memory over SWD. The output layer uses bias address zero in quadrant 0. The boot self-test checks that mapping after every reset. At the validation-selected threshold of 5, it classified 82/91 frames correctly, including 81/88 frames labeled with a person. Only three test frames had no person annotation. The test images measure offline performance. Camera scaling, lighting and viewing distance can affect live results.
+## Earlier bare-metal build
 
-To regenerate the accelerator code from the sibling FOMO repo's EfficientNetV2 checkpoint, run the following in the firmware repo. The first command also creates the boot self-test. The second independently synthesizes and compares each test frame.
-
-```sh
-conda run -n fomo_test python model/synthesize.py
-conda run --no-capture-output -n fomo_test python model/synthesize.py --verify-test
-```
-
-Both commands accept `--sdk`, `--archive` and `--run` to select the SDK, COCO ZIP and trained run directory.
+`cfs build --profile release` builds the same decision loop with the MSDK timing functions and the checked-in model. Its output is `build/release/human-presence.elf`. `cfs run --profile release --monitor --port /dev/ttyACM0` flashes that bare-metal image. Use the West commands above for the RTOS requirement.

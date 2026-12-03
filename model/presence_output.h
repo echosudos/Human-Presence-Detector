@@ -1,7 +1,7 @@
 /* Generated from the calibrated EfficientNetV2 integer checkpoint. */
 #pragma once
 #include <stdint.h>
-#define PRESENCE_THRESHOLD 5
+#define PRESENCE_THRESHOLD 70
 static const int8_t expected_heatmap[48] = {
     -67, -55, -24, -34, -42, -53, -59, -56,
     -75, -40, -10, -25, -6, -24, -14, 3,

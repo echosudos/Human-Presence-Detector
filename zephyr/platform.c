@@ -6,6 +6,8 @@
 #include "camera.h"
 #include "platform.h"
 
+/* One outstanding inference and one frame at most. A completion is remembered
+ * even when its interrupt arrives before the detector thread starts waiting. */
 static K_SEM_DEFINE(cnn_done, 0, 1);
 static K_SEM_DEFINE(frame_done, 0, 1);
 
@@ -49,14 +51,23 @@ void platform_init(void)
     MXC_SYS_ClockEnable(MXC_SYS_PERIPH_CLOCK_DMA);
     MXC_SYS_Reset_Periph(MXC_SYS_RESET0_DMA);
 
-    /* Green activity LED on the Feather is active low. */
+    /* Drive the active-low occupancy LED high (off) until the first live decision. */
     const mxc_gpio_cfg_t green = {
         .port = MXC_GPIO2, .mask = MXC_GPIO_PIN_1, .func = MXC_GPIO_FUNC_OUT,
         .pad = MXC_GPIO_PAD_NONE, .vssel = MXC_GPIO_VSSEL_VDDIOH,
         .drvstr = MXC_GPIO_DRVSTR_0
     };
-    MXC_GPIO_Config(&green);
     MXC_GPIO_OutSet(green.port, green.mask);
+    MXC_GPIO_Config(&green);
+}
+
+void platform_set_presence(bool present)
+{
+    if (present) {
+        MXC_GPIO_OutClr(MXC_GPIO2, MXC_GPIO_PIN_1);
+    } else {
+        MXC_GPIO_OutSet(MXC_GPIO2, MXC_GPIO_PIN_1);
+    }
 }
 
 void platform_sleep_ms(uint32_t ms)
@@ -101,8 +112,11 @@ int __wrap_MXC_Delay(uint32_t us)
 int Camera_Power(int on)
 {
     static const struct i2c_dt_spec pmic = I2C_DT_SPEC_GET(DT_NODELABEL(camera_pmic));
-    const uint8_t ldo2_data[] = {0x0f, on ? 1 : 0, 0x13};
-    const uint8_t configure_ldo2 = 0x42;
+    enum {
+        AP_DATA_OUT = 0x0f, AP_COMMAND = 0x17, AP_RESPONSE = 0x18,
+        LDO2_2V8 = 0x13, CONFIGURE_LDO2 = 0x42
+    };
+    const uint8_t ldo2_data[] = {AP_DATA_OUT, on ? 1 : 0, LDO2_2V8};
     uint8_t response;
     if (!i2c_is_ready_dt(&pmic)) {
         return -ENODEV;
@@ -111,14 +125,14 @@ int Camera_Power(int on)
     if (err) {
         return err;
     }
-    err = i2c_reg_write_byte_dt(&pmic, 0x17, configure_ldo2);
+    err = i2c_reg_write_byte_dt(&pmic, AP_COMMAND, CONFIGURE_LDO2);
     if (err) {
         return err;
     }
     k_msleep(10);
-    err = i2c_reg_read_byte_dt(&pmic, 0x18, &response);
+    err = i2c_reg_read_byte_dt(&pmic, AP_RESPONSE, &response);
     if (err) {
         return err;
     }
-    return response == configure_ldo2 ? 0 : -EIO;
+    return response == CONFIGURE_LDO2 ? 0 : -EIO;
 }

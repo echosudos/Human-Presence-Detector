@@ -23,25 +23,30 @@
 
 #include "board.h"
 #include "camera.h"
-#include "cnn.h"
+#include <cnn.h>
 #include "dma.h"
 #include "mxc.h"
-#include "model/presence_output.h"
+#include <model/presence_output.h>
 #include "presence.h"
 #include "platform.h"
-#include "sampledata.h"
+#include <sampledata.h>
 
+// Each aligned input word carries one centered RGB pixel in accelerator SRAM.
 #define CNN_INPUT ((volatile uint32_t *)0x50400000u)
 #define INPUT_PIXELS (INPUT_WIDTH * INPUT_HEIGHT)
+#define CAMERA_CLOCK_HZ 10000000u
+#define FRAME_PAUSE_MS 200u
 
 static const uint32_t self_test_input[] = SAMPLE_INPUT_0;
 static _Alignas(uint32_t) uint16_t heatmap[HEATMAP_CELLS];
 
+_Static_assert(PRESENCE_THRESHOLD >= -128 && PRESENCE_THRESHOLD <= 127, "signed heatmap threshold");
 _Static_assert(sizeof(heatmap) == CNN_NUM_OUTPUTS * sizeof(uint32_t), "CNN unload size");
 _Static_assert(sizeof(self_test_input) == INPUT_PIXELS * sizeof(uint32_t), "CNN input size");
 
 static void stop_with_error(const char *stage, int code)
 {
+    platform_set_presence(false);  // A stale positive must not survive a camera or CNN failure.
     for (;;) {
         printf("ERROR %s (%d)\r\n", stage, code);
         platform_sleep_ms(2000);
@@ -57,19 +62,9 @@ static void infer(void)
     cnn_unload((uint32_t *)(void *)heatmap);
 }
 
-static void start_accelerator(void)
+static void check_reference_frame(void)
 {
-    mxc_gpio_cfg_t boost = {
-        .port = MXC_GPIO2, .mask = MXC_GPIO_PIN_5, .pad = MXC_GPIO_PAD_NONE,
-        .func = MXC_GPIO_FUNC_OUT, .vssel = MXC_GPIO_VSSEL_VDDIO, .drvstr = MXC_GPIO_DRVSTR_0
-    };
-    MXC_GPIO_Config(&boost);
-    MXC_GPIO_OutSet(boost.port, boost.mask);
-    cnn_enable(MXC_S_GCR_PCLKDIV_CNNCLKSEL_PCLK, MXC_S_GCR_PCLKDIV_CNNCLKDIV_DIV1);
-    cnn_init();
-    cnn_load_weights();
-    cnn_load_bias();
-    cnn_configure();
+    // A known input checks model loading and output ordering before the camera starts.
     for (unsigned i = 0; i < INPUT_PIXELS; ++i) {
         CNN_INPUT[i] = self_test_input[i];
     }
@@ -82,6 +77,23 @@ static void start_accelerator(void)
     printf("CNN self-test passed\r\n");
 }
 
+static void start_accelerator(void)
+{
+    // P2.5 enables the Feather boost circuit that powers the CNN.
+    mxc_gpio_cfg_t boost = {
+        .port = MXC_GPIO2, .mask = MXC_GPIO_PIN_5, .pad = MXC_GPIO_PAD_NONE,
+        .func = MXC_GPIO_FUNC_OUT, .vssel = MXC_GPIO_VSSEL_VDDIO, .drvstr = MXC_GPIO_DRVSTR_0
+    };
+    MXC_GPIO_Config(&boost);
+    MXC_GPIO_OutSet(boost.port, boost.mask);
+    cnn_enable(MXC_S_GCR_PCLKDIV_CNNCLKSEL_PCLK, MXC_S_GCR_PCLKDIV_CNNCLKDIV_DIV1);
+    cnn_init();
+    cnn_load_weights();
+    cnn_load_bias();
+    cnn_configure();
+    check_reference_frame();
+}
+
 static int start_camera(void)
 {
     int status = Camera_Power(POWER_ON);
@@ -89,7 +101,7 @@ static int start_camera(void)
         stop_with_error("camera power", status);
     }
     platform_sleep_ms(200);
-    status = camera_init(10000000);
+    status = camera_init(CAMERA_CLOCK_HZ);
     if (status != STATUS_OK) {
         stop_with_error("OV7692 init", status);
     }
@@ -120,6 +132,7 @@ static void load_camera_frame(int channel)
     if (!platform_wait_frame(channel)) {
         stop_with_error("camera frame timeout", channel);
     }
+    // DMA owns the buffer until both frame-end and the final memory write finish.
     camera_get_image(&frame, &length, &width, &height);
     if (!frame || width != INPUT_WIDTH || height != INPUT_HEIGHT || length != 2 * INPUT_PIXELS) {
         stop_with_error("camera frame size", (int)length);
@@ -127,6 +140,18 @@ static void load_camera_frame(int channel)
     for (unsigned i = 0; i < INPUT_PIXELS; ++i) {
         CNN_INPUT[i] = camera_pixel(frame + 2 * i);
     }
+}
+
+static int peak_heatmap_score(void)
+{
+    int peak = -128;
+    for (unsigned i = 0; i < HEATMAP_CELLS; ++i) {
+        int cell = signed_cell(heatmap[i]);
+        if (cell > peak) {
+            peak = cell;
+        }
+    }
+    return peak;
 }
 
 int main(void)
@@ -141,15 +166,11 @@ int main(void)
         cnn_init();
         load_camera_frame(channel);
         infer();
-        int peak = -128;
-        for (unsigned i = 0; i < HEATMAP_CELLS; ++i) {
-            int cell = signed_cell(heatmap[i]);
-            if (cell > peak) {
-                peak = cell;
-            }
-        }
+        int peak = peak_heatmap_score();
+        bool present = peak >= PRESENCE_THRESHOLD;
+        platform_set_presence(present);
         printf("%s  peak=%d threshold=%d\r\n",
-               peak >= PRESENCE_THRESHOLD ? "HUMAN PRESENT" : "NO HUMAN", peak, PRESENCE_THRESHOLD);
-        platform_sleep_ms(200);
+               present ? "HUMAN PRESENT" : "NO HUMAN", peak, PRESENCE_THRESHOLD);
+        platform_sleep_ms(FRAME_PAUSE_MS);
     }
 }
