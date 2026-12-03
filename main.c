@@ -28,6 +28,7 @@
 #include "mxc.h"
 #include "model/presence_output.h"
 #include "presence.h"
+#include "platform.h"
 #include "sampledata.h"
 
 #define CNN_INPUT ((volatile uint32_t *)0x50400000u)
@@ -43,18 +44,15 @@ static void stop_with_error(const char *stage, int code)
 {
     for (;;) {
         printf("ERROR %s (%d)\r\n", stage, code);
-        MXC_Delay(SEC(2));
+        platform_sleep_ms(2000);
     }
 }
 
 static void infer(void)
 {
-    uint32_t start = DWT->CYCCNT;
     cnn_start();
-    while (!cnn_time) {
-        if ((uint32_t)(DWT->CYCCNT - start) >= SystemCoreClock) {
-            stop_with_error("CNN timeout", -1);
-        }
+    if (!platform_wait_cnn()) {
+        stop_with_error("CNN timeout", -1);
     }
     cnn_unload((uint32_t *)(void *)heatmap);
 }
@@ -86,9 +84,12 @@ static void start_accelerator(void)
 
 static int start_camera(void)
 {
-    Camera_Power(POWER_ON);
-    MXC_Delay(MSEC(200));
-    int status = camera_init(10000000);
+    int status = Camera_Power(POWER_ON);
+    if (status != E_NO_ERROR) {
+        stop_with_error("camera power", status);
+    }
+    platform_sleep_ms(200);
+    status = camera_init(10000000);
     if (status != STATUS_OK) {
         stop_with_error("OV7692 init", status);
     }
@@ -116,11 +117,8 @@ static void load_camera_frame(int channel)
     if (status != STATUS_OK) {
         stop_with_error("capture start", status);
     }
-    uint32_t start = DWT->CYCCNT;
-    while (!camera_is_image_rcv() || !(MXC_DMA->ch[channel].status & MXC_F_DMA_STATUS_CTZ_IF)) {
-        if ((uint32_t)(DWT->CYCCNT - start) >= 2u * SystemCoreClock) {
-            stop_with_error("camera frame timeout", channel);
-        }
+    if (!platform_wait_frame(channel)) {
+        stop_with_error("camera frame timeout", channel);
     }
     camera_get_image(&frame, &length, &width, &height);
     if (!frame || width != INPUT_WIDTH || height != INPUT_HEIGHT || length != 2 * INPUT_PIXELS) {
@@ -133,13 +131,8 @@ static void load_camera_frame(int channel)
 
 int main(void)
 {
-    MXC_ICC_Enable(MXC_ICC0);
-    MXC_SYS_Clock_Select(MXC_SYS_CLOCK_IPO);
-    SystemCoreClockUpdate();
-    CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
-    DWT->CYCCNT = 0;
-    DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
-    MXC_Delay(SEC(2));
+    platform_init();
+    platform_sleep_ms(2000);
     printf("\r\nMAX78000FTHR EfficientNetV2 human presence\r\n");
     start_accelerator();
     int channel = start_camera();
@@ -157,6 +150,6 @@ int main(void)
         }
         printf("%s  peak=%d threshold=%d\r\n",
                peak >= PRESENCE_THRESHOLD ? "HUMAN PRESENT" : "NO HUMAN", peak, PRESENCE_THRESHOLD);
-        MXC_Delay(MSEC(200));
+        platform_sleep_ms(200);
     }
 }

@@ -19,5 +19,5 @@
 PROJECT ?= human-presence
 override CAMERA=OV7692
 AUTOSEARCH = 0
-SRCS += main.c cnn.c
+SRCS += main.c cnn.c platform_msdk.c
 MXC_OPTIMIZE_CFLAGS = -O2
