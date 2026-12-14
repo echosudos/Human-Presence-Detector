@@ -32,27 +32,37 @@ typedef int16_t q15_t;
 
 /*
   SUMMARY OF OPS
-  Hardware: 7,147,776 ops (7,067,136 macc; 74,496 comp; 6,144 add; 0 mul; 0 bitwise)
-    Layer 0 (stem): 697,344 ops (663,552 macc; 33,792 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 1 (project1): 393,216 ops (393,216 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 2 (expand2): 1,348,608 ops (1,327,104 macc; 21,504 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 3 (project2): 294,912 ops (294,912 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+  Hardware: 36,243,072 ops (36,004,608 macc; 214,272 comp; 24,192 add; 0 mul; 0 bitwise)
+    Layer 0 (stem): 1,569,024 ops (1,492,992 macc; 76,032 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 1 (project1): 884,736 ops (884,736 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 2 (expand2): 4,036,608 ops (3,981,312 macc; 55,296 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 3 (project2): 884,736 ops (884,736 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
     Layer 4 (skip3): 0 ops (0 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 5 (expand3): 2,663,424 ops (2,654,208 macc; 9,216 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 6 (project3): 294,912 ops (294,912 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 7 (residual3): 6,144 ops (0 macc; 0 comp; 6,144 add; 0 mul; 0 bitwise)
-    Layer 8 (expand4): 672,000 ops (663,552 macc; 8,448 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 9 (project4): 110,592 ops (110,592 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 10 (head): 665,088 ops (663,552 macc; 1,536 comp; 0 add; 0 mul; 0 bitwise)
-    Layer 11 (heatmap): 1,536 ops (1,536 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 5 (expand3): 7,990,272 ops (7,962,624 macc; 27,648 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 6 (project3): 884,736 ops (884,736 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 7 (residual3): 13,824 ops (0 macc; 0 comp; 13,824 add; 0 mul; 0 bitwise)
+    Layer 8 (expand4): 2,011,392 ops (1,990,656 macc; 20,736 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 9 (project4): 331,776 ops (331,776 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 10 (skip5): 0 ops (0 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 11 (expand5): 2,992,896 ops (2,985,984 macc; 6,912 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 12 (project5): 331,776 ops (331,776 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 13 (residual5): 5,184 ops (0 macc; 0 comp; 5,184 add; 0 mul; 0 bitwise)
+    Layer 14 (skip6): 0 ops (0 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 15 (expand6): 2,992,896 ops (2,985,984 macc; 6,912 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 16 (project6): 331,776 ops (331,776 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 17 (residual6): 5,184 ops (0 macc; 0 comp; 5,184 add; 0 mul; 0 bitwise)
+    Layer 18 (head): 2,992,896 ops (2,985,984 macc; 6,912 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 19 (refine1): 3,988,224 ops (3,981,312 macc; 6,912 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 20 (refine2): 3,988,224 ops (3,981,312 macc; 6,912 comp; 0 add; 0 mul; 0 bitwise)
+    Layer 21 (heatmap): 6,912 ops (6,912 macc; 0 comp; 0 add; 0 mul; 0 bitwise)
 
   RESOURCE USAGE
-  Weight memory: 55,168 bytes out of 442,368 bytes total (12.5%)
-  Bias memory:   337 bytes out of 2,048 bytes total (16.5%)
+  Weight memory: 217,504 bytes out of 442,368 bytes total (49.2%)
+  Bias memory:   769 bytes out of 2,048 bytes total (37.5%)
 */
 
 /* Number of outputs for this network */
-#define CNN_NUM_OUTPUTS 24
+#define CNN_NUM_OUTPUTS 54
 
 /* Use this timer to time the inference */
 #define CNN_INFERENCE_TIMER MXC_TMR0

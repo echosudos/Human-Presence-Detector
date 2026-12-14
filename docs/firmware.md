@@ -8,12 +8,12 @@ Start with [main.c](../main.c). Read `main()` first, then follow each function i
 | --- | --- | --- |
 | Prepare the board | `platform_init()` | Zephyr installs CNN and camera interrupt handlers. The application enables the camera DMA clock and configures the green LED off. The startup delay gives the serial terminal time to connect. |
 | Load the accelerator | `start_accelerator()` | P2.5 enables the CNN boost supply. The program enables the accelerator clock, initializes the CNN, loads integer weights and biases, and programs the layer registers once. |
-| Check those registers and weights | `check_reference_frame()` | The firmware copies one known image into CNN input SRAM at `0x50400000`, runs it, and compares **all 48 signed cells** against a saved result. This exercises the accelerator independently of the camera. |
-| Start the camera | `start_camera()` | The PMIC enables the camera supply. The OV7692 uses a 10 MHz input clock. The driver reserves a DMA channel and a 6,144-byte buffer for 64 × 48 pixels at two bytes each. |
+| Check those registers and weights | `check_reference_frame()` | The firmware copies one known image into CNN input SRAM at `0x50400000`, runs it, and compares **all 108 signed cells for v3** against a saved result. This exercises the accelerator independently of the camera. |
+| Start the camera | `start_camera()` | The PMIC enables the camera supply. The OV7692 uses a 10 MHz input clock. The driver reserves a DMA channel and a 13,824-byte buffer for 96 × 72 pixels at two bytes each. |
 | Capture | `load_camera_frame()` | Start one capture. Wait for both camera frame-end and the final DMA write. Verify the buffer length and dimensions before reading it. |
 | Prepare input | `camera_pixel()` in [presence.h](../presence.h) | Read the high RGB565 byte first. Expand the 5 red, 6 green and 5 blue bits into bytes by zero-filling. Flip each channel’s high bit to center it at zero. Store one packed, signed RGB word per pixel in CNN SRAM. Training reproduces these operations. |
 | Infer | `infer()` | Start the accelerator, wait up to one second, and unload its output. Two 16-bit storage slots fit in each aligned 32-bit word. Each slot contains an 8-bit score, which `signed_cell()` converts to −128 through 127. |
-| Act | `peak_heatmap_score()` and `main()` | Scan the 8 × 6 grid. If its largest value reaches the threshold, set `present` true. That single boolean drives both UART and the green LED. Sleep for `FRAME_PAUSE_MS` before the next capture. Total frame time also includes capture and inference. |
+| Act | `peak_heatmap_score()` and `main()` | Scan the 12 × 9 grid. If its largest value reaches the threshold, set `present` true. That single boolean drives both UART and the green LED. Sleep for `FRAME_PAUSE_MS` before the next capture. Total frame time also includes capture and inference. |
 
 The detector reports whether the current frame contains a person. Two high cells still produce one presence decision. There is no averaging across frames. The LED can change on consecutive frames if the peak moves around the threshold.
 

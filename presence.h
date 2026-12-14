@@ -2,9 +2,16 @@
 
 #include <stdint.h>
 
-#define INPUT_WIDTH 64
-#define INPUT_HEIGHT 48
-#define HEATMAP_CELLS (8 * 6)
+#include <model/presence_output.h>
+
+// Original 64x48 bundles predate the input dimensions in the model header.
+#ifndef PRESENCE_INPUT_WIDTH
+#define PRESENCE_INPUT_WIDTH 64
+#define PRESENCE_INPUT_HEIGHT 48
+#endif
+#define INPUT_WIDTH PRESENCE_INPUT_WIDTH
+#define INPUT_HEIGHT PRESENCE_INPUT_HEIGHT
+#define HEATMAP_CELLS ((INPUT_WIDTH / 8) * (INPUT_HEIGHT / 8))
 
 // The OV7692 sends the high byte first. Expand RGB565 by zero-filling
 // the low channel bits, then center each byte like the training input.

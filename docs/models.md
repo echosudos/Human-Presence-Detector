@@ -1,17 +1,37 @@
 # Select a model and switch back
 
-Two EfficientNetV2 checkpoints are available in the sibling training repo. Both use the same 64 × 48 RGB565 camera input and 8 × 6 signed heatmap. Each has its own weights, biases, test fixture and calibrated threshold. Keep those pieces together.
+The default firmware now uses the v3 deep EfficientNetV2 at signed threshold **24**. We selected the threshold on the reviewed validation set. The root firmware files contain the generated model, input dimensions, weights, test frame and its expected heatmap. Keep those files together when switching models.
 
-| | Default EfficientNet | Wider candidate |
-| --- | ---: | ---: |
-| Expansion channels / head channels | 48 / 32 | 64 / 64 |
-| CNN weight memory used / 442,368 bytes | 55,168 (12.5%) | 82,336 (18.6%) |
-| CNN bias memory used / 2,048 bytes | 337 | 417 |
-| Zephyr flash used / 524,288 bytes | about 102 KB | about 130 KB |
-| Zephyr RAM reserved / 49,152 bytes in this board configuration | 15,696 | 15,696 |
-| Correct at each model’s validation-selected cutoff | 82/91 at signed 5 | 79/91 at signed 1 |
+| | Original v2 | Wide v2 | Deep v3 |
+| --- | ---: | ---: | ---: |
+| Camera input / heatmap | 64×48 / 8×6 | 64×48 / 8×6 | 96×72 / 12×9 |
+| CNN weights / 442,368 bytes | 55,168 (12.5%) | 82,336 (18.6%) | 217,504 (49.2%) |
+| CNN biases / 2,048 bytes | 337 | 417 | 769 |
+| Correct at each model’s validation-selected cutoff | 82/91 at 5 | 79/91 at 1 | 72/91 at 24 |
 
-The default firmware uses the manually tuned threshold **70**. At that setting the original weights scored **25/91**, including all three labeled empty frames. Choose the operating point for the intended camera scene. We compared all 4,368 candidate test cells with the CodeFusion MAX78000 simulation and built the candidate Zephyr image on the PC. Physical camera, LED and accelerator behavior still require an on-board test for that image. The earlier MSDK replay on hardware covered the original weights.
+The former manual operating point of 70 gave 25/91 for the original. On the same labeled images, v3 found 70/88 people and rejected 2/3 empty frames. Those three empties limit what this test can establish about false alarms in a new room.
+
+The flashed Zephyr v3 build uses 285,620 of 524,288 flash bytes and 24,008 of 49,152 configured RAM bytes. The Feather passed its 108-cell boot self-test. Replaying all 91 preprocessed test images through the accelerator over SWD matched all 9,828 signed cells and every decision from the saved integer checkpoint. This replay tests hardware inference. Live UART output at threshold 24 separately confirmed the camera loop.
+
+## Rebuild v3 or roll back to the earlier field image
+
+From the firmware directory:
+
+```sh
+source zephyr/cfs-env.sh
+west build -b max78000fthr/max78000/m4 -d build/rtos zephyr -- -DPRESENCE_MODEL_DIR="$PWD"
+west flash -d build/rtos --verify
+tio -b 115200 /dev/ttyACM0
+```
+
+To flash the original weights and threshold 70, extract just the model bundle from the earlier Git revision and use a separate build. This preserves your current checkout.
+
+```sh
+mkdir -p build/model-v2
+git archive 6081ac6 cnn.c cnn.h weights.h sampledata.h model/presence_output.h | tar -x -C build/model-v2
+west build -b max78000fthr/max78000/m4 -d build/rtos-v2 zephyr -- -DPRESENCE_MODEL_DIR="$PWD/build/model-v2"
+west flash -d build/rtos-v2 --verify
+```
 
 ## Use the prepared candidate
 
@@ -31,29 +51,20 @@ west flash -d build/rtos-wide --verify
 tio -b 115200 /dev/ttyACM0
 ```
 
-To return to the original, quit tio and use its own build directory. Providing the firmware root explicitly also restores the default in a previously reconfigured CMake cache.
-
-```sh
-west build -b max78000fthr/max78000/m4 -d build/rtos zephyr -- \
-  -DPRESENCE_MODEL_DIR="$PWD"
-west flash -d build/rtos --verify
-tio -b 115200 /dev/ttyACM0
-```
-
-The original threshold lives in `model/presence_output.h`. The candidate threshold lives in `$run/firmware/model/presence_output.h`. Rebuild the corresponding directory after editing it. Regenerating a bundle restores its calibration threshold.
+Quit tio before switching images. Each build picks up its own model header. Rebuild after editing its `PRESENCE_THRESHOLD`. Regenerating the bundle restores its calibration threshold.
 
 ## Export another trained EfficientNet
 
 A completed training run contains `integer_model.pt` and `test_heatmaps.npy`. Point the exporter at that run and the exact ZIP used to generate its test results. Run from this firmware repo:
 
 ```sh
-run=../Faster-Objects-More-Objects-PyTorch/runs/human_presence/efficientnet_wide
-archive=../MAX.v2i.coco.zip
+run=../Faster-Objects-More-Objects-PyTorch/runs/v3/efficientnet_deep
+archive=../MAX.v3i.coco.zip
 conda run --no-capture-output -n fomo_test python model/synthesize.py --run "$run" --archive "$archive" --verify-test
 conda run -n fomo_test python model/synthesize.py --run "$run" --archive "$archive"
 ```
 
-The first command runs CodeFusion’s MAX78000 synthesis and simulation on every test image. The second checks the first frame and writes `cnn.c`, `cnn.h`, `weights.h`, `sampledata.h`, and `model/presence_output.h` into `$run/firmware/`. Select that directory when building. Use `--sdk` for a different CodeFusion installation or `--output-dir` to choose a separate bundle directory. Keep the checked-in original at the firmware root for rollback.
+The first command runs CodeFusion’s MAX78000 synthesis and simulation on every test image. The second checks the first frame and writes `cnn.c`, `cnn.h`, `weights.h`, `sampledata.h`, and `model/presence_output.h` into `$run/firmware/`. Select that directory when building. Use `--sdk` for a different CodeFusion installation or `--output-dir` to choose a separate bundle directory. The firmware root contains the v3 release.
 
 ### Recreate the candidate from a fresh checkout
 
@@ -76,6 +87,6 @@ Use the restored `$run/firmware` path in the candidate build command. The review
 
 ## Which changes require a new mapping?
 
-The exporter starts from `model/efficientnet.yaml`. A layer’s `processors` mask indicates which input channels feed it. The exporter updates the input masks to the projection layers and final heatmap layer from the checkpoint’s recorded widths. Intermediate feature buffers use `in_offset` and `out_offset`. The skip and residual layers preserve a copy while another convolution runs. The final bias is assigned to quadrant zero, offset zero. That placement fixed a reproducible mismatch on the original Feather.
+The exporter starts from `model/efficientnet.yaml`. A layer’s `processors` mask indicates which input channels feed it. For 96×72 input, the stem writes its pooled output to different processor banks so it does not overlap the 27,648-byte CNN input. The deep preset adds the two residual blocks and two refinement layers before the heatmap. The exporter updates the input masks to the projection layers and final heatmap layer from the checkpoint’s recorded widths. Intermediate feature buffers use `in_offset` and `out_offset`. The skip and residual layers preserve a copy while another convolution runs. The final bias is assigned to quadrant zero, offset zero. That placement fixed a reproducible mismatch on the original Feather.
 
-Changing expansion or head width within the supplied graph can reuse this exporter. Adding layers, changing pooling, changing the residual, using MobileNetV2 or changing input or output shape requires a matching layout and, for shape changes, updates to the camera and output code. Inspect the generated `cnn.h` resource report, verify the test maps, build the firmware, and use the boot self-test before interpreting live UART results.
+Changing expansion or head width within the supplied graph can reuse this exporter. Changes beyond the supported presets or the 64×48 and 96×72 geometries require a corresponding hardware layout and camera-buffer check. Inspect the generated `cnn.h` resource report, verify the test maps, build the firmware, and use the boot self-test before interpreting live UART results.
