@@ -1,0 +1,15 @@
+/* The Feather's MAX20303 camera power supply is on I2C1. */
+&i2c1 {
+    status = "okay";
+    pinctrl-0 = <&i2c1_scl_p0_16 &i2c1_sda_p0_17>;
+    pinctrl-names = "default";
+
+    camera_pmic: pmic@28 {
+        reg = <0x28>;
+    };
+};
+
+/* The ADI single-frame camera driver owns the DMA controller. */
+&dma0 {
+    status = "disabled";
+};

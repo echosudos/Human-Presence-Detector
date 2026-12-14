@@ -1,93 +1,44 @@
-# Digit Detection Demo
+# MAX78000FTHR human presence detector
 
+The Feather captures a frame, scores it with its CNN accelerator, and makes one decision. **Green LED on** means the last camera frame reached the presence threshold. **Green LED off** means an empty decision, startup, or a stopped detector. UART distinguishes those states. The LED holds its state between frames. The application runs under Zephyr on the Cortex-M4.
 
+## Build, flash and monitor
 
-Description
------------
-
-This demo shows a tiny SSD network, trained to localize and recognize digits in images.
-
-The image input size is 74x74 pixels RGB which is 74x74x3 in HWC format.
-
-## Software
-
-### Build and Flash the MAX78000FTHR
-
-From this project directory, use the CodeFusion CLI and SDK 2.1.0. The project selects the `FTHR_RevA` board support package. Use the release profile to keep `-O2` for the camera DMA timing.
+From the firmware checkout on this computer, run:
 
 ```sh
-CFS=/home/littlebug/Downloads/School/cli_codefusion/cfs
-"$CFS" build --profile release
-"$CFS" flash --profile release
+cd ~/Documents/COE197/Human-Presence-Detector
+source zephyr/cfs-env.sh
+west build -b max78000fthr/max78000/m4 -d build/rtos zephyr
 ```
 
-The build produces `build/release/digit-detection-demo.elf`. Connect the board with a data-capable Micro-USB cable to use its onboard DAPLink programmer. Add `--dry-run` to the flash command to preview it. [MAX78000FTHR board guide](https://www.analog.com/media/en/technical-documentation/data-sheets/max78000fthr.pdf)
+This selects the v3 EfficientNetV2, a 96 × 72 RGB565 input and the validation-selected signed threshold of **24** in a new default build directory. The trained accelerator sources are in Git. Building this image requires CodeFusion Studio 2.1.0 with its Zephyr and MAX SDKs. Python model training and a GPU are only needed for model development. The flash image is `build/rtos/zephyr/zephyr.hex` and the debugger uses `zephyr.elf` beside it.
 
-The demo prints detections and timing over the USB serial console at 115200 baud. Use `ports` to find the board's device and substitute it below if needed.
+Connect a data cable to the Feather’s **DAPLink** USB connector. Flash and verify the default build, then open UART.
 
 ```sh
-"$CFS" ports
-"$CFS" monitor --port /dev/ttyACM0
+west flash -d build/rtos --verify
+tio -l
+tio -b 115200 /dev/ttyACM0
 ```
 
-### Project-Specific Build Notes
+Use the Feather device printed by `tio -l` or `cfs ports` if its name differs. The console uses 115200 baud, 8 data bits, no parity, 1 stop bit and no flow control. Many Linux systems also provide a stable DAPLink name under `/dev/serial/by-id/`.
 
-* By default, this project uses [camera mode](#camera-mode). Enable [offline mode](#offline-mode) by defining `USE_SAMPLEDATA` in [example_config.h](example_config.h).
+1. Press RESET with tio open. Look for the Zephyr boot banner, the detector name, and `CNN self-test passed`. The startup check runs before the first camera decision.
+2. Aim the onboard camera lens at yourself. A line such as `HUMAN PRESENT  peak=38 threshold=24` should coincide with the green LED turning on. Step away. A line such as `NO HUMAN  peak=12 threshold=24` should turn it off. These numbers illustrate the format.
+3. In tio, press **Ctrl+T**, release, then **?** for help or **q** to quit. To record a session, start it with `tio -b 115200 -L --log-file presence-uart.log /dev/ttyACM0`.
 
-    ```C
-    #define USE_SAMPLEDATA
-    // ^ Uncomment this to use static sample data.
-    // ^ Comment this out to use live camera data.
-    ```
+## Change sensitivity, model or code
 
-* This project supports output to a TFT display.  This feature can be toggled via the `TFT_ENABLE` option defined in [example_config.h](example_config.h)
+| Task | Where to start |
+| --- | --- |
+| Adjust sensitivity | Edit `PRESENCE_THRESHOLD` in [model/presence_output.h](model/presence_output.h), then repeat the build and flash commands. Lower values admit weaker detections. The valid range is −128 to 127. |
+| Understand or change the decision, LED, camera or UART | Follow one frame through the [firmware walkthrough](docs/firmware.md). It includes the file map, timing, pin behavior, and error messages. |
+| Try the wider EfficientNet, or return to the original | Follow the [model switching guide](docs/models.md). Each Zephyr build uses its own directory. |
+| Train, inspect heatmaps or test personal photos | Open `docs/human-presence.md` in the sibling Faster-Objects-More-Objects-PyTorch repository. |
 
-    * For the MAX78000EVKIT, the TFT display is **enabled** by default.  To _disable_ it, undefine `TFT_ENABLE`.
+Both `west build` and `west flash` remember the model configured in each build directory. Keep `build/rtos` for the default image and `build/rtos-wide` for the candidate. After a shell restart, source `zephyr/cfs-env.sh` again.
 
-        ```C
-        #ifdef BOARD_EVKIT_V1
-        //#define TFT_ENABLE
-        #endif
-        ```
+## Earlier bare-metal build
 
-    * For the MAX78000FTHR, the TFT display is **disabled** by default.  The TFT display is not supplied with the MAX78000 Feather board. The compatible 2.4'' TFT FeatherWing display can be ordered [here](https://learn.adafruit.com/adafruit-2-4-tft-touch-screen-featherwing).  To _enable_ the display code, uncomment `#define TFT_ENABLE` in [example_config.h](example_config.h)
-
-        ```C
-        #ifdef BOARD_FTHR_REVA
-        #define TFT_ENABLE
-        #endif
-        ```
-
-### Offline Mode
-
-If the project is built with `#define USE_SAMPLEDATA`, it runs inference on the image in `sampledata.h`. The serial console reports detections. With `TFT_ENABLE` set, the display shows the image with detection boxes.
-
-This mode uses a header file "sampledata.h" containing RGB image data and it should be included in the project to use it as an input to the CNN network. 
-
-To create your own header file follow these steps:
-
-1. Navigate to Resources directory. $ cd Resources
-
-2. Download image in this directory.
-
-3. Open 'rgb.py' file and change the name of the image file on line 8:
-
-   im = (Image.open('image_filename.format')). Save the changes.
-
-4. Now generate a header file using this command: python3 rgb.py
-
-5. Use this header file in your main.c
-
-### Camera Mode
-
-To operate in this mode, leave `USE_SAMPLEDATA` commented out in `example_config.h`.
-
-The MAX78000FTHR uses its onboard OVM7692 camera. In the default RGB565 mode, the demo downsamples the captured image to 74x74 pixels and converts it to signed RGB for the CNN. With `TFT_ENABLE` set, it also displays the camera image.
-
-The data received from camera interface is an unsigned data and should be converted to signed data before feeding to the CNN network.
-
-<img src="Resources/evkit.jpg" style="zoom: 10%;" />
-
-### References
-
-https://github.com/MaximIntegratedAI/MaximAI_Documentation
+`cfs build --profile release` builds the same decision loop with the MSDK timing functions and the checked-in model. Its output is `build/release/human-presence.elf`. `cfs run --profile release --monitor --port /dev/ttyACM0` flashes that bare-metal image. Use the West commands above for the RTOS requirement.

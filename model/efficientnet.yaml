@@ -1,0 +1,20 @@
+# MAX78000, 3x48x64 signed input, 1x6x8 signed output.
+arch: human_presence
+dataset: Person
+# Reserve quadrant 0 bias address 0 for the one-channel output. The original
+# placement at offset 0x70 gave a uniform -17 error on the Feather boot fixture.
+# Earlier convolutions draw their biases from quadrants 1 and 2.
+layers:
+  - {name: stem, processors: 0x7, data_format: HWC, in_offset: 0, out_offset: 0x3000, bias_group: [1, 2], op: conv2d, kernel_size: 3x3, pad: 1, max_pool: 2, pool_stride: 2, activate: ReLU}
+  - {name: project1, processors: 0xffffffff, out_offset: 0, bias_group: [1, 2], op: conv2d, kernel_size: 1x1, pad: 0}
+  - {name: expand2, processors: 0xffff, out_offset: 0x2000, bias_group: [1, 2], op: conv2d, kernel_size: 3x3, pad: 1, max_pool: 2, pool_stride: 2, activate: ReLU}
+  - {name: project2, processors: 0xffffffffffff, out_offset: 0, bias_group: [1, 2], op: conv2d, kernel_size: 1x1, pad: 0}
+  # Save an interleaved copy of project2 for the MBConv3 residual.
+  - {name: skip3, processors: 0xffffffff, output_processors: 0xffffffff, out_offset: 0x2000, op: passthrough, write_gap: 1}
+  - {name: expand3, in_sequences: project2, in_offset: 0, processors: 0xffffffff, out_offset: 0x1000, bias_group: [1, 2], op: conv2d, kernel_size: 3x3, pad: 1, activate: ReLU}
+  - {name: project3, processors: 0xffffffffffff, output_processors: 0xffffffff, out_offset: 0x2004, bias_group: [1, 2], op: conv2d, kernel_size: 1x1, pad: 0, write_gap: 1}
+  - {name: residual3, in_sequences: [skip3, project3], in_offset: 0x2000, processors: 0xffffffff, out_offset: 0, op: passthrough, eltwise: add}
+  - {name: expand4, processors: 0xffffffff, out_offset: 0x2000, bias_group: [1, 2], op: conv2d, kernel_size: 3x3, pad: 1, max_pool: 2, pool_stride: 2, activate: ReLU}
+  - {name: project4, processors: 0xffffffffffff, out_offset: 0, bias_group: [1, 2], op: conv2d, kernel_size: 1x1, pad: 0}
+  - {name: head, processors: 0xffffffffffff, out_offset: 0x2000, bias_group: [1, 2], op: conv2d, kernel_size: 3x3, pad: 1, activate: ReLU}
+  - {name: heatmap, processors: 0xffffffff, output_processors: 0x1, out_offset: 0, bias_group: 0, op: conv2d, kernel_size: 1x1, pad: 0, output_width: 8}
