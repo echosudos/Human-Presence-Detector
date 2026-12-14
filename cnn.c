@@ -19,32 +19,40 @@
 
 // DO NOT EDIT - regenerate this file instead!
 
-// Configuring 22 layers
+// Configuring 30 layers
 // Input data: HWC
-// Layer 0: 3x72x96, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 32x36x48 output
-// Layer 1: 32x36x48, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 16x36x48 output
-// Layer 2: 16x36x48, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x18x24 output
-// Layer 3: 64x18x24, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 32x18x24 output
-// Layer 4: 32x18x24, no pooling, no convolution, 32x18x24 output
-// Layer 5: 32x18x24, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x18x24 output
-// Layer 6: 64x18x24, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 32x18x24 output
-// Layer 7: 2x32x18x24, no pooling, 2-element add, no convolution, 32x18x24 output
-// Layer 8: 32x18x24, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 9: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
-// Layer 10: 48x9x12, no pooling, no convolution, 48x9x12 output
-// Layer 11: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 12: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
-// Layer 13: 2x48x9x12, no pooling, 2-element add, no convolution, 48x9x12 output
-// Layer 14: 48x9x12, no pooling, no convolution, 48x9x12 output
-// Layer 15: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 16: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
-// Layer 17: 2x48x9x12, no pooling, 2-element add, no convolution, 48x9x12 output
-// Layer 18: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 19: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 20: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
-// Layer 21: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 1x9x12 output
+// Layer 0: 3x72x96, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 16x36x48 output
+// Layer 1: 16x36x48, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 8x36x48 output
+// Layer 2: 16x36x48, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 8x36x48 output
+// Layer 3: 16x36x48, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x18x24 output
+// Layer 4: 64x18x24, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 32x18x24 output
+// Layer 5: 32x18x24, no pooling, no convolution, 32x18x24 output
+// Layer 6: 32x18x24, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x18x24 output
+// Layer 7: 64x18x24, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 32x18x24 output
+// Layer 8: 2x32x18x24, no pooling, 2-element add, no convolution, 32x18x24 output
+// Layer 9: 32x18x24, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 32x18x24 output
+// Layer 10: 32x18x24, max pool 2x2 with stride 2/2, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 11: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
+// Layer 12: 48x9x12, no pooling, no convolution, 48x9x12 output
+// Layer 13: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 14: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
+// Layer 15: 2x48x9x12, no pooling, 2-element add, no convolution, 48x9x12 output
+// Layer 16: 48x9x12, no pooling, no convolution, 48x9x12 output
+// Layer 17: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 18: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
+// Layer 19: 2x48x9x12, no pooling, 2-element add, no convolution, 48x9x12 output
+// Layer 20: 48x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 48x9x12 output
+// Layer 21: 48x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 22: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 23: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 24: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 25: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 26: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 27: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 28: 64x9x12, no pooling, conv2d with kernel size 3x3, stride 1/1, pad 1/1, ReLU, 64x9x12 output
+// Layer 29: 64x9x12, no pooling, conv2d with kernel size 1x1, stride 1/1, pad 0/0, no activation, 1x9x12 output
 
-// Final Scales: {0: 0, 1: 0, 2: 0, 3: 0, 5: 0, 6: 0, 8: 0, 9: 0, 11: 0, 12: 0, 15: 0, 16: 0, 18: 0, 19: 0, 20: 0, 21: 0}
+// Final Scales: {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 6: 0, 7: 0, 9: 0, 10: 0, 11: 0, 13: 0, 14: 0, 17: 0, 18: 0, 20: 0, 21: 0, 22: 0, 23: 0, 24: 0, 25: 0, 26: 0, 27: 0, 28: 0, 29: 0}
 
 #include <stdlib.h>
 #include <stdint.h>
@@ -116,6 +124,7 @@ int cnn_load_weights(void)
 static const uint8_t bias_0[] = BIAS_0;
 static const uint8_t bias_1[] = BIAS_1;
 static const uint8_t bias_2[] = BIAS_2;
+static const uint8_t bias_3[] = BIAS_3;
 
 static void memcpy_8to32(uint32_t *dst, const uint8_t *src, int n)
 {
@@ -127,8 +136,9 @@ static void memcpy_8to32(uint32_t *dst, const uint8_t *src, int n)
 int cnn_load_bias(void)
 {
   memcpy_8to32((uint32_t *) 0x50108000, bias_0, sizeof(uint8_t) * 1);
-  memcpy_8to32((uint32_t *) 0x50508000, bias_1, sizeof(uint8_t) * 384);
-  memcpy_8to32((uint32_t *) 0x50908000, bias_2, sizeof(uint8_t) * 384);
+  memcpy_8to32((uint32_t *) 0x50508000, bias_1, sizeof(uint8_t) * 376);
+  memcpy_8to32((uint32_t *) 0x50908000, bias_2, sizeof(uint8_t) * 376);
+  memcpy_8to32((uint32_t *) 0x50d08000, bias_3, sizeof(uint8_t) * 320);
 
   return CNN_OK;
 }
@@ -138,16 +148,16 @@ int cnn_init(void)
   *((volatile uint32_t *) 0x50001000) = 0x00000000; // AON control
   *((volatile uint32_t *) 0x50100000) = 0x00100008; // Stop SM
   *((volatile uint32_t *) 0x50100004) = 0x0000040e; // SRAM control
-  *((volatile uint32_t *) 0x50100008) = 0x00000015; // Layer count
+  *((volatile uint32_t *) 0x50100008) = 0x0000001d; // Layer count
   *((volatile uint32_t *) 0x50500000) = 0x00100008; // Stop SM
   *((volatile uint32_t *) 0x50500004) = 0x0000040e; // SRAM control
-  *((volatile uint32_t *) 0x50500008) = 0x00000015; // Layer count
+  *((volatile uint32_t *) 0x50500008) = 0x0000001d; // Layer count
   *((volatile uint32_t *) 0x50900000) = 0x00100008; // Stop SM
   *((volatile uint32_t *) 0x50900004) = 0x0000040e; // SRAM control
-  *((volatile uint32_t *) 0x50900008) = 0x00000015; // Layer count
+  *((volatile uint32_t *) 0x50900008) = 0x0000001d; // Layer count
   *((volatile uint32_t *) 0x50d00000) = 0x00100008; // Stop SM
   *((volatile uint32_t *) 0x50d00004) = 0x0000040e; // SRAM control
-  *((volatile uint32_t *) 0x50d00008) = 0x00000015; // Layer count
+  *((volatile uint32_t *) 0x50d00008) = 0x0000001d; // Layer count
 
   return CNN_OK;
 }
@@ -160,11 +170,11 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50100190) = 0x00000001; // Pooling rows
   *((volatile uint32_t *) 0x50100210) = 0x00000001; // Pooling columns
   *((volatile uint32_t *) 0x50100290) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50100310) = 0x00010c00; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100310) = 0x00018c00; // SRAM write ptr
   *((volatile uint32_t *) 0x50100410) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100590) = 0x00004ba0; // Layer control
-  *((volatile uint32_t *) 0x50100a10) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100610) = 0x05200618; // Mask offset and count
+  *((volatile uint32_t *) 0x50100590) = 0x00002ba0; // Layer control
+  *((volatile uint32_t *) 0x50100a10) = 0x00007800; // Layer control 2
+  *((volatile uint32_t *) 0x50100610) = 0x0f200f98; // Mask offset and count
   *((volatile uint32_t *) 0x50100690) = 0x0000002f; // TRAM ptr max
   *((volatile uint32_t *) 0x50100790) = 0x00024000; // Post processing register
   *((volatile uint32_t *) 0x50100710) = 0x00070007; // Mask and processor enables
@@ -175,13 +185,13 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50500190) = 0x00000001; // Pooling rows
   *((volatile uint32_t *) 0x50500210) = 0x00000001; // Pooling columns
   *((volatile uint32_t *) 0x50500290) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50500310) = 0x00010c00; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500310) = 0x00018c00; // SRAM write ptr
   *((volatile uint32_t *) 0x50500410) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50500590) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50500a10) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500610) = 0x05200618; // Mask offset and count
+  *((volatile uint32_t *) 0x50500a10) = 0x00007800; // Layer control 2
+  *((volatile uint32_t *) 0x50500610) = 0x0f200f98; // Mask offset and count
   *((volatile uint32_t *) 0x50500690) = 0x0000002f; // TRAM ptr max
-  *((volatile uint32_t *) 0x50500790) = 0x00024000; // Post processing register
+  *((volatile uint32_t *) 0x50500790) = 0x00025160; // Post processing register
 
   // Layer 0 quadrant 2
   *((volatile uint32_t *) 0x50900010) = 0x00010049; // Rows
@@ -189,13 +199,13 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50900190) = 0x00000001; // Pooling rows
   *((volatile uint32_t *) 0x50900210) = 0x00000001; // Pooling columns
   *((volatile uint32_t *) 0x50900290) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50900310) = 0x00010c00; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900310) = 0x00018c00; // SRAM write ptr
   *((volatile uint32_t *) 0x50900410) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50900590) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50900a10) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900610) = 0x05200618; // Mask offset and count
+  *((volatile uint32_t *) 0x50900a10) = 0x00007800; // Layer control 2
+  *((volatile uint32_t *) 0x50900610) = 0x0f200f98; // Mask offset and count
   *((volatile uint32_t *) 0x50900690) = 0x0000002f; // TRAM ptr max
-  *((volatile uint32_t *) 0x50900790) = 0x00025130; // Post processing register
+  *((volatile uint32_t *) 0x50900790) = 0x00024000; // Post processing register
 
   // Layer 0 quadrant 3
   *((volatile uint32_t *) 0x50d00010) = 0x00010049; // Rows
@@ -203,11 +213,11 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50d00190) = 0x00000001; // Pooling rows
   *((volatile uint32_t *) 0x50d00210) = 0x00000001; // Pooling columns
   *((volatile uint32_t *) 0x50d00290) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50d00310) = 0x00010c00; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00310) = 0x00018c00; // SRAM write ptr
   *((volatile uint32_t *) 0x50d00410) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50d00590) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50d00a10) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00610) = 0x05200618; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00a10) = 0x00007800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00610) = 0x0f200f98; // Mask offset and count
   *((volatile uint32_t *) 0x50d00690) = 0x0000002f; // TRAM ptr max
   *((volatile uint32_t *) 0x50d00790) = 0x00024000; // Post processing register
 
@@ -217,9 +227,9 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50100394) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50100414) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50100514) = 0x00000c00; // SRAM read ptr
-  *((volatile uint32_t *) 0x50100594) = 0x0000c920; // Layer control
-  *((volatile uint32_t *) 0x50100a14) = 0x00007800; // Layer control 2
-  *((volatile uint32_t *) 0x50100614) = 0x2e202e98; // Mask offset and count
+  *((volatile uint32_t *) 0x50100594) = 0x0000a920; // Layer control
+  *((volatile uint32_t *) 0x50100a14) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50100614) = 0x88208858; // Mask offset and count
   *((volatile uint32_t *) 0x50100114) = 0x00000100; // 1D
   *((volatile uint32_t *) 0x50100794) = 0x00004000; // Post processing register
 
@@ -230,10 +240,10 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50500414) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50500514) = 0x00000c00; // SRAM read ptr
   *((volatile uint32_t *) 0x50500594) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a14) = 0x00007800; // Layer control 2
-  *((volatile uint32_t *) 0x50500614) = 0x2e202e98; // Mask offset and count
+  *((volatile uint32_t *) 0x50500a14) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50500614) = 0x88208858; // Mask offset and count
   *((volatile uint32_t *) 0x50500114) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50500794) = 0x00004000; // Post processing register
+  *((volatile uint32_t *) 0x50500794) = 0x00005170; // Post processing register
 
   // Layer 1 quadrant 2
   *((volatile uint32_t *) 0x50900014) = 0x00000023; // Rows
@@ -242,11 +252,10 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50900414) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50900514) = 0x00000c00; // SRAM read ptr
   *((volatile uint32_t *) 0x50900594) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a14) = 0x00007800; // Layer control 2
-  *((volatile uint32_t *) 0x50900614) = 0x2e202e98; // Mask offset and count
+  *((volatile uint32_t *) 0x50900a14) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50900614) = 0x88208858; // Mask offset and count
   *((volatile uint32_t *) 0x50900114) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50900794) = 0x00005170; // Post processing register
-  *((volatile uint32_t *) 0x50900714) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900794) = 0x00004000; // Post processing register
 
   // Layer 1 quadrant 3
   *((volatile uint32_t *) 0x50d00014) = 0x00000023; // Rows
@@ -255,957 +264,1361 @@ int cnn_configure(void)
   *((volatile uint32_t *) 0x50d00414) = 0x00002000; // Write ptr mask offs
   *((volatile uint32_t *) 0x50d00514) = 0x00000c00; // SRAM read ptr
   *((volatile uint32_t *) 0x50d00594) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a14) = 0x00007800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00614) = 0x2e202e98; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00a14) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00614) = 0x88208858; // Mask offset and count
   *((volatile uint32_t *) 0x50d00114) = 0x00000100; // 1D
   *((volatile uint32_t *) 0x50d00794) = 0x00004000; // Post processing register
   *((volatile uint32_t *) 0x50d00714) = 0xffffffff; // Mask and processor enables
 
   // Layer 2 quadrant 0
-  *((volatile uint32_t *) 0x50100018) = 0x00010025; // Rows
-  *((volatile uint32_t *) 0x50100098) = 0x00010031; // Columns
-  *((volatile uint32_t *) 0x50100198) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50100218) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x50100298) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50100318) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100018) = 0x00000023; // Rows
+  *((volatile uint32_t *) 0x50100098) = 0x0000002f; // Columns
+  *((volatile uint32_t *) 0x50100318) = 0x0001c000; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100398) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50100418) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100598) = 0x00002ba0; // Layer control
-  *((volatile uint32_t *) 0x50100a18) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100618) = 0x06200818; // Mask offset and count
-  *((volatile uint32_t *) 0x50100698) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x50100718) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100518) = 0x00000c00; // SRAM read ptr
+  *((volatile uint32_t *) 0x50100598) = 0x0000c920; // Layer control
+  *((volatile uint32_t *) 0x50100a18) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50100618) = 0x89408978; // Mask offset and count
+  *((volatile uint32_t *) 0x50100118) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50100798) = 0x00004000; // Post processing register
 
   // Layer 2 quadrant 1
-  *((volatile uint32_t *) 0x50500018) = 0x00010025; // Rows
-  *((volatile uint32_t *) 0x50500098) = 0x00010031; // Columns
-  *((volatile uint32_t *) 0x50500198) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50500218) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x50500298) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50500318) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500018) = 0x00000023; // Rows
+  *((volatile uint32_t *) 0x50500098) = 0x0000002f; // Columns
+  *((volatile uint32_t *) 0x50500318) = 0x0001c000; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500398) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50500418) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500598) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50500a18) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500618) = 0x06200818; // Mask offset and count
-  *((volatile uint32_t *) 0x50500698) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x50500798) = 0x00001000; // Post processing register
+  *((volatile uint32_t *) 0x50500518) = 0x00000c00; // SRAM read ptr
+  *((volatile uint32_t *) 0x50500598) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500a18) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50500618) = 0x89408978; // Mask offset and count
+  *((volatile uint32_t *) 0x50500118) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50500798) = 0x00004000; // Post processing register
 
   // Layer 2 quadrant 2
-  *((volatile uint32_t *) 0x50900018) = 0x00010025; // Rows
-  *((volatile uint32_t *) 0x50900098) = 0x00010031; // Columns
-  *((volatile uint32_t *) 0x50900198) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50900218) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x50900298) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50900318) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900018) = 0x00000023; // Rows
+  *((volatile uint32_t *) 0x50900098) = 0x0000002f; // Columns
+  *((volatile uint32_t *) 0x50900318) = 0x0001c000; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900398) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50900418) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900598) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50900a18) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900618) = 0x06200818; // Mask offset and count
-  *((volatile uint32_t *) 0x50900698) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x50900518) = 0x00000c00; // SRAM read ptr
+  *((volatile uint32_t *) 0x50900598) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900a18) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50900618) = 0x89408978; // Mask offset and count
+  *((volatile uint32_t *) 0x50900118) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50900798) = 0x00005170; // Post processing register
 
   // Layer 2 quadrant 3
-  *((volatile uint32_t *) 0x50d00018) = 0x00010025; // Rows
-  *((volatile uint32_t *) 0x50d00098) = 0x00010031; // Columns
-  *((volatile uint32_t *) 0x50d00198) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50d00218) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x50d00298) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50d00318) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00018) = 0x00000023; // Rows
+  *((volatile uint32_t *) 0x50d00098) = 0x0000002f; // Columns
+  *((volatile uint32_t *) 0x50d00318) = 0x0001c000; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00398) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d00418) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00598) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50d00a18) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00618) = 0x06200818; // Mask offset and count
-  *((volatile uint32_t *) 0x50d00698) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00518) = 0x00000c00; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d00598) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00a18) = 0x00003800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00618) = 0x89408978; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00118) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d00798) = 0x00004000; // Post processing register
+  *((volatile uint32_t *) 0x50d00718) = 0xffffffff; // Mask and processor enables
 
   // Layer 3 quadrant 0
-  *((volatile uint32_t *) 0x5010001c) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x5010009c) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x5010039c) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5010001c) = 0x00010025; // Rows
+  *((volatile uint32_t *) 0x5010009c) = 0x00010031; // Columns
+  *((volatile uint32_t *) 0x5010019c) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x5010021c) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x5010029c) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x5010031c) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x5010041c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x5010051c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x5010059c) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100a1c) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x5010061c) = 0x000000f8; // Mask offset and count
-  *((volatile uint32_t *) 0x5010011c) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x5010071c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5010059c) = 0x0000aba0; // Layer control
+  *((volatile uint32_t *) 0x50100a1c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5010061c) = 0x0fa01198; // Mask offset and count
+  *((volatile uint32_t *) 0x5010069c) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x5010071c) = 0x00ff00ff; // Mask and processor enables
 
   // Layer 3 quadrant 1
-  *((volatile uint32_t *) 0x5050001c) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x5050009c) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x5050039c) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5050001c) = 0x00010025; // Rows
+  *((volatile uint32_t *) 0x5050009c) = 0x00010031; // Columns
+  *((volatile uint32_t *) 0x5050019c) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x5050021c) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x5050029c) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x5050031c) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x5050041c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x5050051c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x5050059c) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a1c) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x5050061c) = 0x000000f8; // Mask offset and count
-  *((volatile uint32_t *) 0x5050011c) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x5050071c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5050059c) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50500a1c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5050061c) = 0x0fa01198; // Mask offset and count
+  *((volatile uint32_t *) 0x5050069c) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x5050079c) = 0x00001000; // Post processing register
 
   // Layer 3 quadrant 2
-  *((volatile uint32_t *) 0x5090001c) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x5090009c) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x5090039c) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5090001c) = 0x00010025; // Rows
+  *((volatile uint32_t *) 0x5090009c) = 0x00010031; // Columns
+  *((volatile uint32_t *) 0x5090019c) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x5090021c) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x5090029c) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x5090031c) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x5090041c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x5090051c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x5090059c) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a1c) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x5090061c) = 0x000000f8; // Mask offset and count
-  *((volatile uint32_t *) 0x5090011c) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x5090079c) = 0x00001150; // Post processing register
-  *((volatile uint32_t *) 0x5090071c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5090059c) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50900a1c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5090061c) = 0x0fa01198; // Mask offset and count
+  *((volatile uint32_t *) 0x5090069c) = 0x00000017; // TRAM ptr max
 
   // Layer 3 quadrant 3
-  *((volatile uint32_t *) 0x50d0001c) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x50d0009c) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50d0039c) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d0001c) = 0x00010025; // Rows
+  *((volatile uint32_t *) 0x50d0009c) = 0x00010031; // Columns
+  *((volatile uint32_t *) 0x50d0019c) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x50d0021c) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x50d0029c) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x50d0031c) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x50d0041c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d0051c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d0059c) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a1c) = 0x0000f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d0061c) = 0x000000f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50d0011c) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50d0071c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d0059c) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50d00a1c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d0061c) = 0x0fa01198; // Mask offset and count
+  *((volatile uint32_t *) 0x50d0069c) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d0071c) = 0xff00ff00; // Mask and processor enables
 
   // Layer 4 quadrant 0
   *((volatile uint32_t *) 0x50100020) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x501000a0) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50100320) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003a0) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x501005a0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50100a20) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50100120) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x501007a0) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50100720) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x501003a0) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100420) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100520) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005a0) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100a20) = 0x0000f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100620) = 0x000000f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50100120) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50100720) = 0xffffffff; // Mask and processor enables
 
   // Layer 4 quadrant 1
   *((volatile uint32_t *) 0x50500020) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x505000a0) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50500320) = 0x00008800; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003a0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x505003a0) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500420) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500520) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x505005a0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a20) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50500120) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x505007a0) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50500720) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500a20) = 0x0000f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500620) = 0x000000f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50500120) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50500720) = 0xffffffff; // Mask and processor enables
 
   // Layer 4 quadrant 2
   *((volatile uint32_t *) 0x50900020) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x509000a0) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50900320) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003a0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x509003a0) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900420) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900520) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x509005a0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a20) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50900120) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x509007a0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50900a20) = 0x0000f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900620) = 0x000000f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50900120) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007a0) = 0x00001130; // Post processing register
+  *((volatile uint32_t *) 0x50900720) = 0xffffffff; // Mask and processor enables
 
   // Layer 4 quadrant 3
   *((volatile uint32_t *) 0x50d00020) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x50d000a0) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50d00320) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003a0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d003a0) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00420) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00520) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x50d005a0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a20) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50d00120) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x50d007a0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00a20) = 0x0000f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00620) = 0x000000f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00120) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d00720) = 0xffffffff; // Mask and processor enables
 
   // Layer 5 quadrant 0
-  *((volatile uint32_t *) 0x50100024) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x501000a4) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x50100324) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x50100424) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005a4) = 0x00006b20; // Layer control
-  *((volatile uint32_t *) 0x50100a24) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100624) = 0x08200a18; // Mask offset and count
-  *((volatile uint32_t *) 0x501006a4) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x501007a4) = 0x00002000; // Post processing register
-  *((volatile uint32_t *) 0x50100724) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100024) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x501000a4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50100324) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003a4) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x501005a4) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50100a24) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50100124) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x501007a4) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50100724) = 0x0000ffff; // Mask and processor enables
 
   // Layer 5 quadrant 1
-  *((volatile uint32_t *) 0x50500024) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x505000a4) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x50500324) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x50500424) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005a4) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a24) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500624) = 0x08200a18; // Mask offset and count
-  *((volatile uint32_t *) 0x505006a4) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x505007a4) = 0x00002000; // Post processing register
-  *((volatile uint32_t *) 0x50500724) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500024) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x505000a4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50500324) = 0x00008800; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003a4) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x505005a4) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500a24) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50500124) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x505007a4) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50500724) = 0x0000ffff; // Mask and processor enables
 
   // Layer 5 quadrant 2
-  *((volatile uint32_t *) 0x50900024) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x509000a4) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x50900324) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x50900424) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005a4) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a24) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900624) = 0x08200a18; // Mask offset and count
-  *((volatile uint32_t *) 0x509006a4) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x509007a4) = 0x00003000; // Post processing register
+  *((volatile uint32_t *) 0x50900024) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x509000a4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50900324) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003a4) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x509005a4) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900a24) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50900124) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x509007a4) = 0x03000000; // Post processing register
 
   // Layer 5 quadrant 3
-  *((volatile uint32_t *) 0x50d00024) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x50d000a4) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x50d00324) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d00424) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005a4) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a24) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00624) = 0x08200a18; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006a4) = 0x00000017; // TRAM ptr max
-  *((volatile uint32_t *) 0x50d007a4) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50d00024) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x50d000a4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50d00324) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003a4) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d005a4) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00a24) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50d00124) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x50d007a4) = 0x03000000; // Post processing register
 
   // Layer 6 quadrant 0
-  *((volatile uint32_t *) 0x50100028) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x501000a8) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50100328) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003a8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100028) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x501000a8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x50100328) = 0x00000400; // SRAM write ptr
   *((volatile uint32_t *) 0x50100428) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100528) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005a8) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100a28) = 0x0000f810; // Layer control 2
-  *((volatile uint32_t *) 0x50100628) = 0x01200218; // Mask offset and count
-  *((volatile uint32_t *) 0x50100128) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501005a8) = 0x00006b20; // Layer control
+  *((volatile uint32_t *) 0x50100a28) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100628) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x501006a8) = 0x00000017; // TRAM ptr max
   *((volatile uint32_t *) 0x501007a8) = 0x00002000; // Post processing register
   *((volatile uint32_t *) 0x50100728) = 0xffffffff; // Mask and processor enables
 
   // Layer 6 quadrant 1
-  *((volatile uint32_t *) 0x50500028) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x505000a8) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50500328) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003a8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500028) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x505000a8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x50500328) = 0x00000400; // SRAM write ptr
   *((volatile uint32_t *) 0x50500428) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500528) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x505005a8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a28) = 0x0000f810; // Layer control 2
-  *((volatile uint32_t *) 0x50500628) = 0x01200218; // Mask offset and count
-  *((volatile uint32_t *) 0x50500128) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x505007a8) = 0x00003160; // Post processing register
+  *((volatile uint32_t *) 0x505005a8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a28) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500628) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x505006a8) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007a8) = 0x00002000; // Post processing register
   *((volatile uint32_t *) 0x50500728) = 0xffffffff; // Mask and processor enables
 
   // Layer 6 quadrant 2
-  *((volatile uint32_t *) 0x50900028) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x509000a8) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50900328) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003a8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900028) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x509000a8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x50900328) = 0x00000400; // SRAM write ptr
   *((volatile uint32_t *) 0x50900428) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900528) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x509005a8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a28) = 0x0000f810; // Layer control 2
-  *((volatile uint32_t *) 0x50900628) = 0x01200218; // Mask offset and count
-  *((volatile uint32_t *) 0x50900128) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x509007a8) = 0x00002000; // Post processing register
-  *((volatile uint32_t *) 0x50900728) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x509005a8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a28) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900628) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x509006a8) = 0x00000017; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007a8) = 0x00003000; // Post processing register
 
   // Layer 6 quadrant 3
-  *((volatile uint32_t *) 0x50d00028) = 0x00000011; // Rows
-  *((volatile uint32_t *) 0x50d000a8) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50d00328) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003a8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00028) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x50d000a8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x50d00328) = 0x00000400; // SRAM write ptr
   *((volatile uint32_t *) 0x50d00428) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00528) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d005a8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a28) = 0x0000f810; // Layer control 2
-  *((volatile uint32_t *) 0x50d00628) = 0x01200218; // Mask offset and count
-  *((volatile uint32_t *) 0x50d00128) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d005a8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a28) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00628) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006a8) = 0x00000017; // TRAM ptr max
   *((volatile uint32_t *) 0x50d007a8) = 0x00002000; // Post processing register
-  *((volatile uint32_t *) 0x50d00728) = 0xffffffff; // Mask and processor enables
 
   // Layer 7 quadrant 0
   *((volatile uint32_t *) 0x5010002c) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x501000ac) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x501003ac) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x5010052c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005ac) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x5010012c) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x501007ac) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x5010072c) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5010032c) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003ac) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5010042c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5010052c) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005ac) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100a2c) = 0x0000f810; // Layer control 2
+  *((volatile uint32_t *) 0x5010062c) = 0x01200218; // Mask offset and count
+  *((volatile uint32_t *) 0x5010012c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501007ac) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x5010072c) = 0xffffffff; // Mask and processor enables
 
   // Layer 7 quadrant 1
   *((volatile uint32_t *) 0x5050002c) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x505000ac) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x5050032c) = 0x00008000; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003ac) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x5050052c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x5050032c) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003ac) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5050042c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5050052c) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x505005ac) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x5050012c) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x505007ac) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x5050072c) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500a2c) = 0x0000f810; // Layer control 2
+  *((volatile uint32_t *) 0x5050062c) = 0x01200218; // Mask offset and count
+  *((volatile uint32_t *) 0x5050012c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x505007ac) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x5050072c) = 0xffffffff; // Mask and processor enables
 
   // Layer 7 quadrant 2
   *((volatile uint32_t *) 0x5090002c) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x509000ac) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x509003ac) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x5090052c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x5090032c) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003ac) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5090042c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5090052c) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x509005ac) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x5090012c) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x509007ac) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50900a2c) = 0x0000f810; // Layer control 2
+  *((volatile uint32_t *) 0x5090062c) = 0x01200218; // Mask offset and count
+  *((volatile uint32_t *) 0x5090012c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007ac) = 0x00003150; // Post processing register
+  *((volatile uint32_t *) 0x5090072c) = 0xffffffff; // Mask and processor enables
 
   // Layer 7 quadrant 3
   *((volatile uint32_t *) 0x50d0002c) = 0x00000011; // Rows
   *((volatile uint32_t *) 0x50d000ac) = 0x00000017; // Columns
-  *((volatile uint32_t *) 0x50d003ac) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d0052c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d0032c) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003ac) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d0042c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d0052c) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x50d005ac) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d0012c) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x50d007ac) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00a2c) = 0x0000f810; // Layer control 2
+  *((volatile uint32_t *) 0x50d0062c) = 0x01200218; // Mask offset and count
+  *((volatile uint32_t *) 0x50d0012c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d007ac) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50d0072c) = 0xffffffff; // Mask and processor enables
 
   // Layer 8 quadrant 0
-  *((volatile uint32_t *) 0x50100030) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x501000b0) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x501001b0) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50100230) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x501002b0) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50100330) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50100430) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005b0) = 0x00002ba0; // Layer control
-  *((volatile uint32_t *) 0x50100a30) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100630) = 0x0a200c18; // Mask offset and count
-  *((volatile uint32_t *) 0x501006b0) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x50100730) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100030) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x501000b0) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x501003b0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100530) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005b0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50100130) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x501007b0) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50100730) = 0x0000ffff; // Mask and processor enables
 
   // Layer 8 quadrant 1
-  *((volatile uint32_t *) 0x50500030) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x505000b0) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x505001b0) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50500230) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x505002b0) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50500330) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50500430) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005b0) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50500a30) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500630) = 0x0a200c18; // Mask offset and count
-  *((volatile uint32_t *) 0x505006b0) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x505007b0) = 0x00001040; // Post processing register
-  *((volatile uint32_t *) 0x50500730) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500030) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x505000b0) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50500330) = 0x00008000; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003b0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500530) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005b0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500130) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x505007b0) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50500730) = 0x0000ffff; // Mask and processor enables
 
   // Layer 8 quadrant 2
-  *((volatile uint32_t *) 0x50900030) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x509000b0) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x509001b0) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50900230) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x509002b0) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50900330) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50900430) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005b0) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50900a30) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900630) = 0x0a200c18; // Mask offset and count
-  *((volatile uint32_t *) 0x509006b0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50900030) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x509000b0) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x509003b0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900530) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005b0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900130) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x509007b0) = 0x01000000; // Post processing register
 
   // Layer 8 quadrant 3
-  *((volatile uint32_t *) 0x50d00030) = 0x00010013; // Rows
-  *((volatile uint32_t *) 0x50d000b0) = 0x00010019; // Columns
-  *((volatile uint32_t *) 0x50d001b0) = 0x00000001; // Pooling rows
-  *((volatile uint32_t *) 0x50d00230) = 0x00000001; // Pooling columns
-  *((volatile uint32_t *) 0x50d002b0) = 0x00000001; // Stride
-  *((volatile uint32_t *) 0x50d00330) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d00430) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005b0) = 0x00000ba0; // Layer control
-  *((volatile uint32_t *) 0x50d00a30) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00630) = 0x0a200c18; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006b0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00030) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x50d000b0) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50d003b0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00530) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005b0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00130) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x50d007b0) = 0x01000000; // Post processing register
 
   // Layer 9 quadrant 0
-  *((volatile uint32_t *) 0x50100034) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x501000b4) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50100034) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x501000b4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50100334) = 0x00010400; // SRAM write ptr
   *((volatile uint32_t *) 0x501003b4) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50100434) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100534) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005b4) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100a34) = 0x00017800; // Layer control 2
-  *((volatile uint32_t *) 0x50100634) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x501005b4) = 0x00002920; // Layer control
+  *((volatile uint32_t *) 0x50100a34) = 0x00003e00; // Layer control 2
+  *((volatile uint32_t *) 0x50100634) = 0xb0a0b0de; // Mask offset and count
   *((volatile uint32_t *) 0x50100134) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x501007b4) = 0x00026000; // Post processing register
+  *((volatile uint32_t *) 0x501007b4) = 0x0080e000; // Post processing register
   *((volatile uint32_t *) 0x50100734) = 0xffffffff; // Mask and processor enables
 
   // Layer 9 quadrant 1
-  *((volatile uint32_t *) 0x50500034) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x505000b4) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50500034) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x505000b4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50500334) = 0x00010400; // SRAM write ptr
   *((volatile uint32_t *) 0x505003b4) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50500434) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500534) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x505005b4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a34) = 0x00017800; // Layer control 2
-  *((volatile uint32_t *) 0x50500634) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50500a34) = 0x00003e00; // Layer control 2
+  *((volatile uint32_t *) 0x50500634) = 0xb0a0b0de; // Mask offset and count
   *((volatile uint32_t *) 0x50500134) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x505007b4) = 0x00027100; // Post processing register
+  *((volatile uint32_t *) 0x505007b4) = 0x0080e000; // Post processing register
   *((volatile uint32_t *) 0x50500734) = 0xffffffff; // Mask and processor enables
 
   // Layer 9 quadrant 2
-  *((volatile uint32_t *) 0x50900034) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x509000b4) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50900034) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x509000b4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50900334) = 0x00010400; // SRAM write ptr
   *((volatile uint32_t *) 0x509003b4) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50900434) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900534) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x509005b4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a34) = 0x00017800; // Layer control 2
-  *((volatile uint32_t *) 0x50900634) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50900a34) = 0x00003e00; // Layer control 2
+  *((volatile uint32_t *) 0x50900634) = 0xb0a0b0de; // Mask offset and count
   *((volatile uint32_t *) 0x50900134) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x509007b4) = 0x00026000; // Post processing register
-  *((volatile uint32_t *) 0x50900734) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x509007b4) = 0x0080e000; // Post processing register
 
   // Layer 9 quadrant 3
-  *((volatile uint32_t *) 0x50d00034) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x50d000b4) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d00034) = 0x00000011; // Rows
+  *((volatile uint32_t *) 0x50d000b4) = 0x00000017; // Columns
+  *((volatile uint32_t *) 0x50d00334) = 0x00010400; // SRAM write ptr
   *((volatile uint32_t *) 0x50d003b4) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d00434) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00534) = 0x00000800; // SRAM read ptr
   *((volatile uint32_t *) 0x50d005b4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a34) = 0x00017800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00634) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00a34) = 0x00003e00; // Layer control 2
+  *((volatile uint32_t *) 0x50d00634) = 0xb0a0b0de; // Mask offset and count
   *((volatile uint32_t *) 0x50d00134) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50d007b4) = 0x00026000; // Post processing register
-  *((volatile uint32_t *) 0x50d00734) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d007b4) = 0x0080e000; // Post processing register
 
   // Layer 10 quadrant 0
-  *((volatile uint32_t *) 0x50100038) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x501000b8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50100038) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x501000b8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x501001b8) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x50100238) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x501002b8) = 0x00000001; // Stride
   *((volatile uint32_t *) 0x50100338) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003b8) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x501005b8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50100a38) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50100138) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x501007b8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50100738) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100438) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100538) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005b8) = 0x0000eba0; // Layer control
+  *((volatile uint32_t *) 0x50100a38) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100638) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x501006b8) = 0x0000000b; // TRAM ptr max
 
   // Layer 10 quadrant 1
-  *((volatile uint32_t *) 0x50500038) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x505000b8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500338) = 0x00008800; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003b8) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x505005b8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a38) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50500138) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x505007b8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50500738) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500038) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x505000b8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x505001b8) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x50500238) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x505002b8) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x50500338) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500438) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500538) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005b8) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50500a38) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500638) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x505006b8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007b8) = 0x00001040; // Post processing register
 
   // Layer 10 quadrant 2
-  *((volatile uint32_t *) 0x50900038) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x509000b8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900338) = 0x00010800; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003b8) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x509005b8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a38) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50900138) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x509007b8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50900738) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900038) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x509000b8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x509001b8) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x50900238) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x509002b8) = 0x00000001; // Stride
+  *((volatile uint32_t *) 0x50900338) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900438) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900538) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005b8) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50900a38) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900638) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x509006b8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50900738) = 0xffffffff; // Mask and processor enables
 
   // Layer 10 quadrant 3
-  *((volatile uint32_t *) 0x50d00038) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x50d000b8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d00038) = 0x00010013; // Rows
+  *((volatile uint32_t *) 0x50d000b8) = 0x00010019; // Columns
+  *((volatile uint32_t *) 0x50d001b8) = 0x00000001; // Pooling rows
+  *((volatile uint32_t *) 0x50d00238) = 0x00000001; // Pooling columns
+  *((volatile uint32_t *) 0x50d002b8) = 0x00000001; // Stride
   *((volatile uint32_t *) 0x50d00338) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003b8) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d005b8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a38) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50d00138) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x50d007b8) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00438) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00538) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005b8) = 0x00000ba0; // Layer control
+  *((volatile uint32_t *) 0x50d00a38) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00638) = 0x11a01398; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006b8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00738) = 0xffffffff; // Mask and processor enables
 
   // Layer 11 quadrant 0
-  *((volatile uint32_t *) 0x5010003c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x501000bc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5010033c) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x5010003c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x501000bc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x501003bc) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5010043c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005bc) = 0x00006b20; // Layer control
-  *((volatile uint32_t *) 0x50100a3c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5010063c) = 0x0c200e18; // Mask offset and count
-  *((volatile uint32_t *) 0x501006bc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x501007bc) = 0x00008000; // Post processing register
+  *((volatile uint32_t *) 0x5010053c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005bc) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100a3c) = 0x00017800; // Layer control 2
+  *((volatile uint32_t *) 0x5010063c) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x5010013c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501007bc) = 0x00026000; // Post processing register
   *((volatile uint32_t *) 0x5010073c) = 0xffffffff; // Mask and processor enables
 
   // Layer 11 quadrant 1
-  *((volatile uint32_t *) 0x5050003c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x505000bc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5050033c) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x5050003c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x505000bc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x505003bc) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5050043c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005bc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a3c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5050063c) = 0x0c200e18; // Mask offset and count
-  *((volatile uint32_t *) 0x505006bc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x505007bc) = 0x00008000; // Post processing register
+  *((volatile uint32_t *) 0x5050053c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005bc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500a3c) = 0x00017800; // Layer control 2
+  *((volatile uint32_t *) 0x5050063c) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x5050013c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x505007bc) = 0x00027100; // Post processing register
   *((volatile uint32_t *) 0x5050073c) = 0xffffffff; // Mask and processor enables
 
   // Layer 11 quadrant 2
-  *((volatile uint32_t *) 0x5090003c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x509000bc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5090033c) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x5090003c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x509000bc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x509003bc) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5090043c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005bc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a3c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5090063c) = 0x0c200e18; // Mask offset and count
-  *((volatile uint32_t *) 0x509006bc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x509007bc) = 0x00009040; // Post processing register
+  *((volatile uint32_t *) 0x5090053c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005bc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900a3c) = 0x00017800; // Layer control 2
+  *((volatile uint32_t *) 0x5090063c) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x5090013c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007bc) = 0x00026000; // Post processing register
   *((volatile uint32_t *) 0x5090073c) = 0xffffffff; // Mask and processor enables
 
   // Layer 11 quadrant 3
-  *((volatile uint32_t *) 0x50d0003c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x50d000bc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50d0033c) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d0003c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d000bc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d003bc) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d0043c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005bc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a3c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d0063c) = 0x0c200e18; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006bc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x50d007bc) = 0x00008000; // Post processing register
+  *((volatile uint32_t *) 0x50d0053c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005bc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00a3c) = 0x00017800; // Layer control 2
+  *((volatile uint32_t *) 0x50d0063c) = 0x024003b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d0013c) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d007bc) = 0x00026000; // Post processing register
+  *((volatile uint32_t *) 0x50d0073c) = 0xffffffff; // Mask and processor enables
 
   // Layer 12 quadrant 0
   *((volatile uint32_t *) 0x50100040) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x501000c0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50100340) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003c0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50100440) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100540) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005c0) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100a40) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50100640) = 0x048005f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50100140) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x501007c0) = 0x00026000; // Post processing register
-  *((volatile uint32_t *) 0x50100740) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100340) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003c0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x501005c0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50100a40) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50100140) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x501007c0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50100740) = 0x0000ffff; // Mask and processor enables
 
   // Layer 12 quadrant 1
   *((volatile uint32_t *) 0x50500040) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x505000c0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500340) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003c0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50500440) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500540) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50500340) = 0x00008800; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003c0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x505005c0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a40) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50500640) = 0x048005f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50500140) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x505007c0) = 0x00026000; // Post processing register
-  *((volatile uint32_t *) 0x50500740) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500a40) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50500140) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x505007c0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50500740) = 0x0000ffff; // Mask and processor enables
 
   // Layer 12 quadrant 2
   *((volatile uint32_t *) 0x50900040) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x509000c0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900340) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003c0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50900440) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900540) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50900340) = 0x00010800; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003c0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x509005c0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a40) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50900640) = 0x048005f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50900140) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x509007c0) = 0x00027100; // Post processing register
-  *((volatile uint32_t *) 0x50900740) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900a40) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50900140) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x509007c0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50900740) = 0x0000ffff; // Mask and processor enables
 
   // Layer 12 quadrant 3
   *((volatile uint32_t *) 0x50d00040) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x50d000c0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d00340) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003c0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d00440) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00540) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d00340) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003c0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d005c0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a40) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50d00640) = 0x048005f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50d00140) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50d007c0) = 0x00026000; // Post processing register
-  *((volatile uint32_t *) 0x50d00740) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d00a40) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50d00140) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x50d007c0) = 0x03000000; // Post processing register
 
   // Layer 13 quadrant 0
-  *((volatile uint32_t *) 0x50100044) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x501000c4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x501003c4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50100544) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005c4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50100144) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x501007c4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50100744) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100044) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000c4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100344) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100444) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x501005c4) = 0x00006b20; // Layer control
+  *((volatile uint32_t *) 0x50100a44) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100644) = 0x13c015b8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006c4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007c4) = 0x00008000; // Post processing register
+  *((volatile uint32_t *) 0x50100744) = 0xffffffff; // Mask and processor enables
 
   // Layer 13 quadrant 1
-  *((volatile uint32_t *) 0x50500044) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x505000c4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500344) = 0x00008000; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003c4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50500544) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x505005c4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500144) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x505007c4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50500744) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500044) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000c4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500344) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500444) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x505005c4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a44) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500644) = 0x13c015b8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006c4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007c4) = 0x00008000; // Post processing register
+  *((volatile uint32_t *) 0x50500744) = 0xffffffff; // Mask and processor enables
 
   // Layer 13 quadrant 2
-  *((volatile uint32_t *) 0x50900044) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x509000c4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900344) = 0x00010000; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003c4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50900544) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x509005c4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900144) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x509007c4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50900744) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900044) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000c4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900344) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900444) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x509005c4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a44) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900644) = 0x13c015b8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006c4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007c4) = 0x00009040; // Post processing register
+  *((volatile uint32_t *) 0x50900744) = 0xffffffff; // Mask and processor enables
 
   // Layer 13 quadrant 3
-  *((volatile uint32_t *) 0x50d00044) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x50d000c4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d003c4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d00544) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d005c4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00144) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x50d007c4) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00044) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000c4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00344) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00444) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d005c4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a44) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00644) = 0x13c015b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006c4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007c4) = 0x00008000; // Post processing register
 
   // Layer 14 quadrant 0
   *((volatile uint32_t *) 0x50100048) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x501000c8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50100348) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003c8) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x501005c8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50100a48) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50100148) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x501007c8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50100748) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100348) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003c8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100448) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100548) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005c8) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100a48) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50100648) = 0x048005f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50100148) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501007c8) = 0x00026000; // Post processing register
+  *((volatile uint32_t *) 0x50100748) = 0xffffffff; // Mask and processor enables
 
   // Layer 14 quadrant 1
   *((volatile uint32_t *) 0x50500048) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x505000c8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500348) = 0x00008800; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003c8) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500348) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003c8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500448) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500548) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x505005c8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a48) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50500148) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x505007c8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50500748) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500a48) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50500648) = 0x048005f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50500148) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x505007c8) = 0x00026000; // Post processing register
+  *((volatile uint32_t *) 0x50500748) = 0xffffffff; // Mask and processor enables
 
   // Layer 14 quadrant 2
   *((volatile uint32_t *) 0x50900048) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x509000c8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900348) = 0x00010800; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003c8) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900348) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003c8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900448) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900548) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x509005c8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a48) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50900148) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x509007c8) = 0x03000000; // Post processing register
-  *((volatile uint32_t *) 0x50900748) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900a48) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50900648) = 0x048005f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50900148) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007c8) = 0x00027100; // Post processing register
+  *((volatile uint32_t *) 0x50900748) = 0xffffffff; // Mask and processor enables
 
   // Layer 14 quadrant 3
   *((volatile uint32_t *) 0x50d00048) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x50d000c8) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d00348) = 0x00000800; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003c8) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00348) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003c8) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00448) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00548) = 0x00000400; // SRAM read ptr
   *((volatile uint32_t *) 0x50d005c8) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a48) = 0x00000010; // Layer control 2
-  *((volatile uint32_t *) 0x50d00148) = 0x00000103; // 1D
-  *((volatile uint32_t *) 0x50d007c8) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00a48) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50d00648) = 0x048005f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00148) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d007c8) = 0x00026000; // Post processing register
+  *((volatile uint32_t *) 0x50d00748) = 0xffffffff; // Mask and processor enables
 
   // Layer 15 quadrant 0
-  *((volatile uint32_t *) 0x5010004c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x501000cc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5010034c) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x5010044c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005cc) = 0x00006b20; // Layer control
-  *((volatile uint32_t *) 0x50100a4c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5010064c) = 0x0e201018; // Mask offset and count
-  *((volatile uint32_t *) 0x501006cc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x501007cc) = 0x00006000; // Post processing register
-  *((volatile uint32_t *) 0x5010074c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5010004c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x501000cc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x501003cc) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5010054c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005cc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5010014c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x501007cc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5010074c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 15 quadrant 1
-  *((volatile uint32_t *) 0x5050004c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x505000cc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5050034c) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x5050044c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005cc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a4c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5050064c) = 0x0e201018; // Mask offset and count
-  *((volatile uint32_t *) 0x505006cc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x505007cc) = 0x00007080; // Post processing register
-  *((volatile uint32_t *) 0x5050074c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5050004c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x505000cc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x5050034c) = 0x00008000; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003cc) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5050054c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005cc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5050014c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x505007cc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5050074c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 15 quadrant 2
-  *((volatile uint32_t *) 0x5090004c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x509000cc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5090034c) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x5090044c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005cc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a4c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5090064c) = 0x0e201018; // Mask offset and count
-  *((volatile uint32_t *) 0x509006cc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x509007cc) = 0x00006000; // Post processing register
-  *((volatile uint32_t *) 0x5090074c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x5090004c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x509000cc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x5090034c) = 0x00010000; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003cc) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x5090054c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005cc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5090014c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x509007cc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5090074c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 15 quadrant 3
-  *((volatile uint32_t *) 0x50d0004c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x50d000cc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50d0034c) = 0x00000400; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d0044c) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005cc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a4c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d0064c) = 0x0e201018; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006cc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x50d007cc) = 0x00006000; // Post processing register
+  *((volatile uint32_t *) 0x50d0004c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d000cc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d003cc) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d0054c) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005cc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d0014c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x50d007cc) = 0x01000000; // Post processing register
 
   // Layer 16 quadrant 0
   *((volatile uint32_t *) 0x50100050) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x501000d0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50100350) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x501003d0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50100450) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100550) = 0x00000400; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005d0) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100a50) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50100650) = 0x06c00838; // Mask offset and count
-  *((volatile uint32_t *) 0x50100150) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x501007d0) = 0x00022000; // Post processing register
-  *((volatile uint32_t *) 0x50100750) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100350) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003d0) = 0x00002000; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x501005d0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50100a50) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50100150) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x501007d0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50100750) = 0x0000ffff; // Mask and processor enables
 
   // Layer 16 quadrant 1
   *((volatile uint32_t *) 0x50500050) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x505000d0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500350) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003d0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50500450) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500550) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50500350) = 0x00008800; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003d0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x505005d0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500a50) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50500650) = 0x06c00838; // Mask offset and count
-  *((volatile uint32_t *) 0x50500150) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x505007d0) = 0x00023130; // Post processing register
-  *((volatile uint32_t *) 0x50500750) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500a50) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50500150) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x505007d0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50500750) = 0x0000ffff; // Mask and processor enables
 
   // Layer 16 quadrant 2
   *((volatile uint32_t *) 0x50900050) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x509000d0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900350) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003d0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50900450) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900550) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50900350) = 0x00010800; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003d0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x509005d0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900a50) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50900650) = 0x06c00838; // Mask offset and count
-  *((volatile uint32_t *) 0x50900150) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x509007d0) = 0x00022000; // Post processing register
-  *((volatile uint32_t *) 0x50900750) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900a50) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50900150) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x509007d0) = 0x03000000; // Post processing register
+  *((volatile uint32_t *) 0x50900750) = 0x0000ffff; // Mask and processor enables
 
   // Layer 16 quadrant 3
   *((volatile uint32_t *) 0x50d00050) = 0x00000008; // Rows
   *((volatile uint32_t *) 0x50d000d0) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d00350) = 0x00000801; // SRAM write ptr
-  *((volatile uint32_t *) 0x50d003d0) = 0x00000001; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d00450) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00550) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d00350) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003d0) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d005d0) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00a50) = 0x00017810; // Layer control 2
-  *((volatile uint32_t *) 0x50d00650) = 0x06c00838; // Mask offset and count
-  *((volatile uint32_t *) 0x50d00150) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50d007d0) = 0x00022000; // Post processing register
-  *((volatile uint32_t *) 0x50d00750) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d00a50) = 0x00000010; // Layer control 2
+  *((volatile uint32_t *) 0x50d00150) = 0x00000103; // 1D
+  *((volatile uint32_t *) 0x50d007d0) = 0x03000000; // Post processing register
 
   // Layer 17 quadrant 0
-  *((volatile uint32_t *) 0x50100054) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x501000d4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x501003d4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50100554) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005d4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50100154) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x501007d4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50100754) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100054) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000d4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100354) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100454) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x501005d4) = 0x00006b20; // Layer control
+  *((volatile uint32_t *) 0x50100a54) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100654) = 0x15c017b8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006d4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007d4) = 0x00006000; // Post processing register
+  *((volatile uint32_t *) 0x50100754) = 0xffffffff; // Mask and processor enables
 
   // Layer 17 quadrant 1
-  *((volatile uint32_t *) 0x50500054) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x505000d4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50500354) = 0x00008000; // SRAM write ptr
-  *((volatile uint32_t *) 0x505003d4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50500554) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x505005d4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500154) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x505007d4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50500754) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50500054) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000d4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500354) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500454) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x505005d4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a54) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500654) = 0x15c017b8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006d4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007d4) = 0x00007080; // Post processing register
+  *((volatile uint32_t *) 0x50500754) = 0xffffffff; // Mask and processor enables
 
   // Layer 17 quadrant 2
-  *((volatile uint32_t *) 0x50900054) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x509000d4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50900354) = 0x00010000; // SRAM write ptr
-  *((volatile uint32_t *) 0x509003d4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50900554) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x509005d4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900154) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x509007d4) = 0x01000000; // Post processing register
-  *((volatile uint32_t *) 0x50900754) = 0x0000ffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50900054) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000d4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900354) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900454) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x509005d4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a54) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900654) = 0x15c017b8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006d4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007d4) = 0x00006000; // Post processing register
+  *((volatile uint32_t *) 0x50900754) = 0xffffffff; // Mask and processor enables
 
   // Layer 17 quadrant 3
-  *((volatile uint32_t *) 0x50d00054) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x50d000d4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d003d4) = 0x00002000; // Write ptr time slot offs
-  *((volatile uint32_t *) 0x50d00554) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d005d4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00154) = 0x00046003; // 1D
-  *((volatile uint32_t *) 0x50d007d4) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x50d00054) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000d4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00354) = 0x00000400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00454) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d005d4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a54) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00654) = 0x15c017b8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006d4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007d4) = 0x00006000; // Post processing register
 
   // Layer 18 quadrant 0
-  *((volatile uint32_t *) 0x50100058) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x501000d8) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50100358) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100058) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x501000d8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50100358) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003d8) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50100458) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005d8) = 0x00006b20; // Layer control
-  *((volatile uint32_t *) 0x50100a58) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100658) = 0x10201218; // Mask offset and count
-  *((volatile uint32_t *) 0x501006d8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50100558) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005d8) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100a58) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50100658) = 0x06c00838; // Mask offset and count
+  *((volatile uint32_t *) 0x50100158) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501007d8) = 0x00022000; // Post processing register
   *((volatile uint32_t *) 0x50100758) = 0xffffffff; // Mask and processor enables
 
   // Layer 18 quadrant 1
-  *((volatile uint32_t *) 0x50500058) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x505000d8) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50500358) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500058) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x505000d8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50500358) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003d8) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50500458) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005d8) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a58) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500658) = 0x10201218; // Mask offset and count
-  *((volatile uint32_t *) 0x505006d8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50500558) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005d8) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500a58) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50500658) = 0x06c00838; // Mask offset and count
+  *((volatile uint32_t *) 0x50500158) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x505007d8) = 0x00023130; // Post processing register
   *((volatile uint32_t *) 0x50500758) = 0xffffffff; // Mask and processor enables
 
   // Layer 18 quadrant 2
-  *((volatile uint32_t *) 0x50900058) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x509000d8) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50900358) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900058) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x509000d8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50900358) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003d8) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50900458) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005d8) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a58) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900658) = 0x10201218; // Mask offset and count
-  *((volatile uint32_t *) 0x509006d8) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x509007d8) = 0x00001080; // Post processing register
+  *((volatile uint32_t *) 0x50900558) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005d8) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900a58) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50900658) = 0x06c00838; // Mask offset and count
+  *((volatile uint32_t *) 0x50900158) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007d8) = 0x00022000; // Post processing register
   *((volatile uint32_t *) 0x50900758) = 0xffffffff; // Mask and processor enables
 
   // Layer 18 quadrant 3
-  *((volatile uint32_t *) 0x50d00058) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x50d000d8) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50d00358) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00058) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d000d8) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d00358) = 0x00000801; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003d8) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d00458) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005d8) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a58) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00658) = 0x10201218; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006d8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00558) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005d8) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00a58) = 0x00017810; // Layer control 2
+  *((volatile uint32_t *) 0x50d00658) = 0x06c00838; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00158) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d007d8) = 0x00022000; // Post processing register
+  *((volatile uint32_t *) 0x50d00758) = 0xffffffff; // Mask and processor enables
 
   // Layer 19 quadrant 0
-  *((volatile uint32_t *) 0x5010005c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x501000dc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5010045c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5010005c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x501000dc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x501003dc) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5010055c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005dc) = 0x0000eb20; // Layer control
-  *((volatile uint32_t *) 0x50100a5c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5010065c) = 0x010002f8; // Mask offset and count
-  *((volatile uint32_t *) 0x501006dc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x5010075c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x501005dc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5010015c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x501007dc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5010075c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 19 quadrant 1
-  *((volatile uint32_t *) 0x5050005c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x505000dc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5050045c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5050005c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x505000dc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x5050035c) = 0x00008000; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003dc) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5050055c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x505005dc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a5c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5050065c) = 0x010002f8; // Mask offset and count
-  *((volatile uint32_t *) 0x505006dc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x505007dc) = 0x000010c0; // Post processing register
-  *((volatile uint32_t *) 0x5050075c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x505005dc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5050015c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x505007dc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5050075c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 19 quadrant 2
-  *((volatile uint32_t *) 0x5090005c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x509000dc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x5090045c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x5090005c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x509000dc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x5090035c) = 0x00010000; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003dc) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x5090055c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x509005dc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a5c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x5090065c) = 0x010002f8; // Mask offset and count
-  *((volatile uint32_t *) 0x509006dc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x5090075c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x509005dc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x5090015c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x509007dc) = 0x01000000; // Post processing register
+  *((volatile uint32_t *) 0x5090075c) = 0x0000ffff; // Mask and processor enables
 
   // Layer 19 quadrant 3
-  *((volatile uint32_t *) 0x50d0005c) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x50d000dc) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50d0045c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d0005c) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d000dc) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d003dc) = 0x00002000; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d0055c) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d005dc) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a5c) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d0065c) = 0x010002f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006dc) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x50d0075c) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d005dc) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d0015c) = 0x00046003; // 1D
+  *((volatile uint32_t *) 0x50d007dc) = 0x01000000; // Post processing register
 
   // Layer 20 quadrant 0
-  *((volatile uint32_t *) 0x50100060) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x501000e0) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50100360) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100060) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x501000e0) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50100360) = 0x00004400; // SRAM write ptr
+  *((volatile uint32_t *) 0x501003e0) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50100460) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x501005e0) = 0x0000eb20; // Layer control
-  *((volatile uint32_t *) 0x50100a60) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50100660) = 0x030004f8; // Mask offset and count
-  *((volatile uint32_t *) 0x501006e0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501005e0) = 0x00006920; // Layer control
+  *((volatile uint32_t *) 0x50100a60) = 0x00005e00; // Layer control 2
+  *((volatile uint32_t *) 0x50100660) = 0xd5c0d61e; // Mask offset and count
+  *((volatile uint32_t *) 0x50100160) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x501007e0) = 0x0080e000; // Post processing register
   *((volatile uint32_t *) 0x50100760) = 0xffffffff; // Mask and processor enables
 
   // Layer 20 quadrant 1
-  *((volatile uint32_t *) 0x50500060) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x505000e0) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50500360) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500060) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x505000e0) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50500360) = 0x00004400; // SRAM write ptr
+  *((volatile uint32_t *) 0x505003e0) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50500460) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x505005e0) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50500a60) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50500660) = 0x030004f8; // Mask offset and count
-  *((volatile uint32_t *) 0x505006e0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505005e0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500a60) = 0x00005e00; // Layer control 2
+  *((volatile uint32_t *) 0x50500660) = 0xd5c0d61e; // Mask offset and count
+  *((volatile uint32_t *) 0x50500160) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x505007e0) = 0x0080e000; // Post processing register
   *((volatile uint32_t *) 0x50500760) = 0xffffffff; // Mask and processor enables
 
   // Layer 20 quadrant 2
-  *((volatile uint32_t *) 0x50900060) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x509000e0) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50900360) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900060) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x509000e0) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50900360) = 0x00004400; // SRAM write ptr
+  *((volatile uint32_t *) 0x509003e0) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50900460) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x509005e0) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50900a60) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50900660) = 0x030004f8; // Mask offset and count
-  *((volatile uint32_t *) 0x509006e0) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x509007e0) = 0x000010c0; // Post processing register
+  *((volatile uint32_t *) 0x509005e0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900a60) = 0x00005e00; // Layer control 2
+  *((volatile uint32_t *) 0x50900660) = 0xd5c0d61e; // Mask offset and count
+  *((volatile uint32_t *) 0x50900160) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x509007e0) = 0x0080e000; // Post processing register
   *((volatile uint32_t *) 0x50900760) = 0xffffffff; // Mask and processor enables
 
   // Layer 20 quadrant 3
-  *((volatile uint32_t *) 0x50d00060) = 0x0001000a; // Rows
-  *((volatile uint32_t *) 0x50d000e0) = 0x0001000d; // Columns
-  *((volatile uint32_t *) 0x50d00360) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00060) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d000e0) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d00360) = 0x00004400; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d003e0) = 0x00000001; // Write ptr time slot offs
   *((volatile uint32_t *) 0x50d00460) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d005e0) = 0x00000b20; // Layer control
-  *((volatile uint32_t *) 0x50d00a60) = 0x0001f800; // Layer control 2
-  *((volatile uint32_t *) 0x50d00660) = 0x030004f8; // Mask offset and count
-  *((volatile uint32_t *) 0x50d006e0) = 0x0000000b; // TRAM ptr max
-  *((volatile uint32_t *) 0x50d00760) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d005e0) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00a60) = 0x00005e00; // Layer control 2
+  *((volatile uint32_t *) 0x50d00660) = 0xd5c0d61e; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00160) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d007e0) = 0x0080e000; // Post processing register
 
   // Layer 21 quadrant 0
-  *((volatile uint32_t *) 0x50100064) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x501000e4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x501003e4) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100064) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000e4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100364) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x50100464) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50100564) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x501005e4) = 0x0000e920; // Layer control
-  *((volatile uint32_t *) 0x50100664) = 0x2d002d00; // Mask offset and count
-  *((volatile uint32_t *) 0x50100164) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x501007e4) = 0x00001000; // Post processing register
-  *((volatile uint32_t *) 0x50100764) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50100564) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005e4) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a64) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100664) = 0x0f601158; // Mask offset and count
+  *((volatile uint32_t *) 0x501006e4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50100764) = 0xff00ff00; // Mask and processor enables
 
   // Layer 21 quadrant 1
-  *((volatile uint32_t *) 0x50500064) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x505000e4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x505003e4) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500064) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000e4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500364) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x50500464) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50500564) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x505005e4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50500664) = 0x2d002d00; // Mask offset and count
-  *((volatile uint32_t *) 0x50500164) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50500564) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005e4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a64) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500664) = 0x0f601158; // Mask offset and count
+  *((volatile uint32_t *) 0x505006e4) = 0x0000000b; // TRAM ptr max
   *((volatile uint32_t *) 0x50500764) = 0xffffffff; // Mask and processor enables
 
   // Layer 21 quadrant 2
-  *((volatile uint32_t *) 0x50900064) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x509000e4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x509003e4) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900064) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000e4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900364) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x50900464) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50900564) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x509005e4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50900664) = 0x2d002d00; // Mask offset and count
-  *((volatile uint32_t *) 0x50900164) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50900564) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005e4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a64) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900664) = 0x0f601158; // Mask offset and count
+  *((volatile uint32_t *) 0x509006e4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007e4) = 0x00001080; // Post processing register
   *((volatile uint32_t *) 0x50900764) = 0xffffffff; // Mask and processor enables
 
   // Layer 21 quadrant 3
-  *((volatile uint32_t *) 0x50d00064) = 0x00000008; // Rows
-  *((volatile uint32_t *) 0x50d000e4) = 0x0000000b; // Columns
-  *((volatile uint32_t *) 0x50d003e4) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00064) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000e4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00364) = 0x00000800; // SRAM write ptr
   *((volatile uint32_t *) 0x50d00464) = 0x00002000; // Write ptr mask offs
-  *((volatile uint32_t *) 0x50d00564) = 0x00000800; // SRAM read ptr
-  *((volatile uint32_t *) 0x50d005e4) = 0x00000920; // Layer control
-  *((volatile uint32_t *) 0x50d00664) = 0x2d002d00; // Mask offset and count
-  *((volatile uint32_t *) 0x50d00164) = 0x00000100; // 1D
-  *((volatile uint32_t *) 0x50d00764) = 0xffffffff; // Mask and processor enables
+  *((volatile uint32_t *) 0x50d00564) = 0x00000400; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005e4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a64) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00664) = 0x0f601158; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006e4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00764) = 0x00ff00ff; // Mask and processor enables
+
+  // Layer 22 quadrant 0
+  *((volatile uint32_t *) 0x50100068) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000e8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100468) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100568) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005e8) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a68) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100668) = 0x010002f8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006e8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50100768) = 0xffffffff; // Mask and processor enables
+
+  // Layer 22 quadrant 1
+  *((volatile uint32_t *) 0x50500068) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000e8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500468) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500568) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005e8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a68) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500668) = 0x010002f8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006e8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007e8) = 0x000010c0; // Post processing register
+  *((volatile uint32_t *) 0x50500768) = 0xffffffff; // Mask and processor enables
+
+  // Layer 22 quadrant 2
+  *((volatile uint32_t *) 0x50900068) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000e8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900468) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900568) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005e8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a68) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900668) = 0x010002f8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006e8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50900768) = 0xffffffff; // Mask and processor enables
+
+  // Layer 22 quadrant 3
+  *((volatile uint32_t *) 0x50d00068) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000e8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00468) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00568) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005e8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a68) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00668) = 0x010002f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006e8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00768) = 0xffffffff; // Mask and processor enables
+
+  // Layer 23 quadrant 0
+  *((volatile uint32_t *) 0x5010006c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000ec) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5010036c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5010046c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x501005ec) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a6c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5010066c) = 0x030004f8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006ec) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x5010076c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 23 quadrant 1
+  *((volatile uint32_t *) 0x5050006c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000ec) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5050036c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5050046c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x505005ec) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a6c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5050066c) = 0x030004f8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006ec) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x5050076c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 23 quadrant 2
+  *((volatile uint32_t *) 0x5090006c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000ec) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5090036c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5090046c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x509005ec) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a6c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5090066c) = 0x030004f8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006ec) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007ec) = 0x000010c0; // Post processing register
+  *((volatile uint32_t *) 0x5090076c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 23 quadrant 3
+  *((volatile uint32_t *) 0x50d0006c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000ec) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d0036c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d0046c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d005ec) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a6c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d0066c) = 0x030004f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006ec) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d0076c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 24 quadrant 0
+  *((volatile uint32_t *) 0x50100070) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000f0) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100470) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100570) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005f0) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a70) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100670) = 0x050006f8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006f0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007f0) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50100770) = 0xffffffff; // Mask and processor enables
+
+  // Layer 24 quadrant 1
+  *((volatile uint32_t *) 0x50500070) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000f0) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500470) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500570) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005f0) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a70) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500670) = 0x050006f8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006f0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007f0) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50500770) = 0xffffffff; // Mask and processor enables
+
+  // Layer 24 quadrant 2
+  *((volatile uint32_t *) 0x50900070) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000f0) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900470) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900570) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005f0) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a70) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900670) = 0x050006f8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006f0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007f0) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50900770) = 0xffffffff; // Mask and processor enables
+
+  // Layer 24 quadrant 3
+  *((volatile uint32_t *) 0x50d00070) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000f0) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00470) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00570) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005f0) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a70) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00670) = 0x050006f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006f0) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007f0) = 0x00003000; // Post processing register
+  *((volatile uint32_t *) 0x50d00770) = 0xffffffff; // Mask and processor enables
+
+  // Layer 25 quadrant 0
+  *((volatile uint32_t *) 0x50100074) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000f4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100374) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100474) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x501005f4) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a74) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100674) = 0x070008f8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006f4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007f4) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50100774) = 0xffffffff; // Mask and processor enables
+
+  // Layer 25 quadrant 1
+  *((volatile uint32_t *) 0x50500074) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000f4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500374) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500474) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x505005f4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a74) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500674) = 0x070008f8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006f4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007f4) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50500774) = 0xffffffff; // Mask and processor enables
+
+  // Layer 25 quadrant 2
+  *((volatile uint32_t *) 0x50900074) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000f4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900374) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900474) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x509005f4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a74) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900674) = 0x070008f8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006f4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007f4) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50900774) = 0xffffffff; // Mask and processor enables
+
+  // Layer 25 quadrant 3
+  *((volatile uint32_t *) 0x50d00074) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000f4) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00374) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00474) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d005f4) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a74) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00674) = 0x070008f8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006f4) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007f4) = 0x00003040; // Post processing register
+  *((volatile uint32_t *) 0x50d00774) = 0xffffffff; // Mask and processor enables
+
+  // Layer 26 quadrant 0
+  *((volatile uint32_t *) 0x50100078) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000f8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100478) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100578) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x501005f8) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a78) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100678) = 0x09000af8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006f8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007f8) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50100778) = 0xffffffff; // Mask and processor enables
+
+  // Layer 26 quadrant 1
+  *((volatile uint32_t *) 0x50500078) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000f8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500478) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500578) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x505005f8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a78) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500678) = 0x09000af8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006f8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007f8) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50500778) = 0xffffffff; // Mask and processor enables
+
+  // Layer 26 quadrant 2
+  *((volatile uint32_t *) 0x50900078) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000f8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900478) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900578) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x509005f8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a78) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900678) = 0x09000af8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006f8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007f8) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50900778) = 0xffffffff; // Mask and processor enables
+
+  // Layer 26 quadrant 3
+  *((volatile uint32_t *) 0x50d00078) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000f8) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00478) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00578) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d005f8) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a78) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00678) = 0x09000af8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006f8) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007f8) = 0x00003080; // Post processing register
+  *((volatile uint32_t *) 0x50d00778) = 0xffffffff; // Mask and processor enables
+
+  // Layer 27 quadrant 0
+  *((volatile uint32_t *) 0x5010007c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x501000fc) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5010037c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5010047c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x501005fc) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a7c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5010067c) = 0x0b000cf8; // Mask offset and count
+  *((volatile uint32_t *) 0x501006fc) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x501007fc) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x5010077c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 27 quadrant 1
+  *((volatile uint32_t *) 0x5050007c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x505000fc) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5050037c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5050047c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x505005fc) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a7c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5050067c) = 0x0b000cf8; // Mask offset and count
+  *((volatile uint32_t *) 0x505006fc) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x505007fc) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x5050077c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 27 quadrant 2
+  *((volatile uint32_t *) 0x5090007c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x509000fc) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x5090037c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x5090047c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x509005fc) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a7c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x5090067c) = 0x0b000cf8; // Mask offset and count
+  *((volatile uint32_t *) 0x509006fc) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x509007fc) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x5090077c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 27 quadrant 3
+  *((volatile uint32_t *) 0x50d0007c) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d000fc) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d0037c) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d0047c) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d005fc) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a7c) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d0067c) = 0x0b000cf8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d006fc) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d007fc) = 0x000030c0; // Post processing register
+  *((volatile uint32_t *) 0x50d0077c) = 0xffffffff; // Mask and processor enables
+
+  // Layer 28 quadrant 0
+  *((volatile uint32_t *) 0x50100080) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50100100) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50100480) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100580) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50100600) = 0x0000eb20; // Layer control
+  *((volatile uint32_t *) 0x50100a80) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50100680) = 0x0d000ef8; // Mask offset and count
+  *((volatile uint32_t *) 0x50100700) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50100800) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50100780) = 0xffffffff; // Mask and processor enables
+
+  // Layer 28 quadrant 1
+  *((volatile uint32_t *) 0x50500080) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50500100) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50500480) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500580) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50500600) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50500a80) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50500680) = 0x0d000ef8; // Mask offset and count
+  *((volatile uint32_t *) 0x50500700) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50500800) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50500780) = 0xffffffff; // Mask and processor enables
+
+  // Layer 28 quadrant 2
+  *((volatile uint32_t *) 0x50900080) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50900100) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50900480) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900580) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50900600) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50900a80) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50900680) = 0x0d000ef8; // Mask offset and count
+  *((volatile uint32_t *) 0x50900700) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50900800) = 0x00002000; // Post processing register
+  *((volatile uint32_t *) 0x50900780) = 0xffffffff; // Mask and processor enables
+
+  // Layer 28 quadrant 3
+  *((volatile uint32_t *) 0x50d00080) = 0x0001000a; // Rows
+  *((volatile uint32_t *) 0x50d00100) = 0x0001000d; // Columns
+  *((volatile uint32_t *) 0x50d00480) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00580) = 0x00000800; // SRAM read ptr
+  *((volatile uint32_t *) 0x50d00600) = 0x00000b20; // Layer control
+  *((volatile uint32_t *) 0x50d00a80) = 0x0001f800; // Layer control 2
+  *((volatile uint32_t *) 0x50d00680) = 0x0d000ef8; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00700) = 0x0000000b; // TRAM ptr max
+  *((volatile uint32_t *) 0x50d00800) = 0x00003100; // Post processing register
+  *((volatile uint32_t *) 0x50d00780) = 0xffffffff; // Mask and processor enables
+
+  // Layer 29 quadrant 0
+  *((volatile uint32_t *) 0x50100084) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50100104) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50100384) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50100404) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50100484) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50100604) = 0x0000e920; // Layer control
+  *((volatile uint32_t *) 0x50100684) = 0x87008700; // Mask offset and count
+  *((volatile uint32_t *) 0x50100184) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50100804) = 0x00001000; // Post processing register
+  *((volatile uint32_t *) 0x50100784) = 0xffffffff; // Mask and processor enables
+
+  // Layer 29 quadrant 1
+  *((volatile uint32_t *) 0x50500084) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50500104) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50500384) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50500404) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50500484) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50500604) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50500684) = 0x87008700; // Mask offset and count
+  *((volatile uint32_t *) 0x50500184) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50500784) = 0xffffffff; // Mask and processor enables
+
+  // Layer 29 quadrant 2
+  *((volatile uint32_t *) 0x50900084) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50900104) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50900384) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50900404) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50900484) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50900604) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50900684) = 0x87008700; // Mask offset and count
+  *((volatile uint32_t *) 0x50900184) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50900784) = 0xffffffff; // Mask and processor enables
+
+  // Layer 29 quadrant 3
+  *((volatile uint32_t *) 0x50d00084) = 0x00000008; // Rows
+  *((volatile uint32_t *) 0x50d00104) = 0x0000000b; // Columns
+  *((volatile uint32_t *) 0x50d00384) = 0x00000800; // SRAM write ptr
+  *((volatile uint32_t *) 0x50d00404) = 0x00000001; // Write ptr time slot offs
+  *((volatile uint32_t *) 0x50d00484) = 0x00002000; // Write ptr mask offs
+  *((volatile uint32_t *) 0x50d00604) = 0x00000920; // Layer control
+  *((volatile uint32_t *) 0x50d00684) = 0x87008700; // Mask offset and count
+  *((volatile uint32_t *) 0x50d00184) = 0x00000100; // 1D
+  *((volatile uint32_t *) 0x50d00784) = 0xffffffff; // Mask and processor enables
 
 
   return CNN_OK;
@@ -1238,9 +1651,9 @@ int cnn_unload(uint32_t *out_buf32)
   int i;
   uint32_t offs;
 
-  // Custom unload for this network, layer 21 (heatmap): 8-bit data, shape: (1, 9, 12)
+  // Custom unload for this network, layer 29 (heatmap): 8-bit data, shape: (1, 9, 12)
   offs = 0x0000;
-  addr = (volatile uint32_t *) 0x50400000;
+  addr = (volatile uint32_t *) 0x50402000;
   for (i = 0; i < 108; i++) {
     val = *addr++;
     out_buf[offs] = (val & 0xff);

@@ -16,7 +16,10 @@ import torch
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-RUN = ROOT.parent / "Faster-Objects-More-Objects-PyTorch/runs/v3/efficientnet_deep"
+RUN = (
+    ROOT.parent
+    / "Faster-Objects-More-Objects-PyTorch/runs/v3-large-release/efficientnet_large"
+)
 
 
 def write_layout(destination, widths, size=(64, 48)):
@@ -80,16 +83,106 @@ def write_layout(destination, widths, size=(64, 48)):
         position = graph.index(by_name["head"])
         graph[position:position] = blocks
         head_inputs = (1 << head) - 1
+        count = widths.get("refinement_layers", 2)
         graph[-1:-1] = [
             dict(
                 by_name["head"],
                 name=f"refine{i}",
                 processors=head_inputs,
-                out_offset=offset,
+                out_offset=0 if i % 2 else 0x2000,
+                bias_group=[1, 2] if i <= 2 else 3,
             )
-            for i, offset in [(1, 0), (2, 0x2000)]
+            for i in range(1, count + 1)
         ]
+        by_name["heatmap"]["out_offset"] = 0x2000 if count % 2 else 0
+    stem = widths.get("stem_channels", 32)
+    if stem == 16 and widths.get("deep"):
+        map_large_model(graph)
+    elif stem != 32:
+        raise ValueError("The 16-channel stem requires the deep residual layout.")
     destination.write_text(yaml.safe_dump(layers, sort_keys=False))
+
+
+def map_large_model(graph):
+    """Spread kernels across the MAX78000's 64 banks without changing the features."""
+    layer = {item["name"]: item for item in graph}
+    upper16 = 0xFFFF000000000000
+    lower32 = 0xFFFFFFFF
+    upper32 = 0xFFFFFFFF00000000
+    middle48 = 0x00FFFFFFFFFFFF00
+    layer["stem"]["output_processors"] = upper16
+
+    # Each half reads the same stem output and writes eight consecutive channels.
+    # The next convolution reads the combined 16 in their original order. Writing
+    # each half separately avoids storing kernel padding across the 48-bank gap.
+    first = layer["project1"]
+    first.update(processors=upper16, output_processors=0xFF)
+    second = dict(
+        first,
+        name="project1_hi",
+        in_sequences="stem",
+        in_offset=layer["stem"]["out_offset"],
+        output_processors=0xFF00000000000000,
+    )
+    graph.insert(graph.index(first) + 1, second)
+    layer["expand2"].update(
+        processors=0xFF000000000000FF, in_sequences=["project1", "project1_hi"]
+    )
+
+    # Block 3 runs on the lower half. An exact signed identity copies its sum to
+    # the upper half for block 4. These convolutions then have separate banks.
+    layer["residual3"]["output_processors"] = lower32
+    layer["expand4"]["processors"] = upper32
+
+    # Run the deep residual copies on three entire quadrants. When a copy
+    # started halfway through quadrant 0, it overwrote part of quadrant 1 on
+    # the Feather. The final dense head can still use the middle 48 banks.
+    lower48 = (1 << 48) - 1
+    layer["residual6"]["output_processors"] = lower48
+    for name, source, destination in (
+        ("route3", lower32, "expand4"),
+        ("route6", lower48, "head"),
+    ):
+        copy = dict(
+            name=name,
+            processors=source,
+            out_offset=0x1000,
+            op="conv2d",
+            kernel_size="1x1",
+            pad=0,
+        )
+        graph.insert(graph.index(layer[destination]), copy)
+    layer["head"]["processors"] = middle48
+
+
+def large_export_state(state):
+    """Split the stem projection and add both signed identity copies for export."""
+    result = {}
+    for key, value in state.items():
+        if key.startswith("layers.1."):
+            # The loader consumes convolutions in dictionary order. Emit both
+            # halves together, including each half's original bias and shift.
+            if key == "layers.1.op.weight":
+                for name, start in (("project1_lo", 0), ("project1_hi", 8)):
+                    result[name + ".output_shift"] = state["layers.1.output_shift"]
+                    for param in ("op.weight", "op.bias"):
+                        result[name + "." + param] = state["layers.1." + param][
+                            start : start + 8
+                        ].clone()
+            continue
+        if key in ("layers.6.op.weight", "layers.12.op.weight"):
+            # Insert each copy immediately before the convolution that reads it.
+            route, channels = (
+                ("route3", 32) if key == "layers.6.op.weight" else ("route6", 48)
+            )
+            # Two-bit +1 represents 0.5. The shift doubles it back to one.
+            result[route + ".weight_bits"] = torch.tensor([2])
+            result[route + ".output_shift"] = torch.tensor([1.0])
+            result[route + ".op.weight"] = torch.eye(channels).reshape(
+                channels, channels, 1, 1
+            )
+        result[key] = value
+    return result
 
 
 def prepare_frame(work, archive, image, index, size):
@@ -225,6 +318,8 @@ def main():
             "head_channels": 32,
         }
         write_layout(work / "efficientnet.yaml", widths, size)
+        if widths.get("stem_channels") == 16:
+            artifact["state_dict"] = large_export_state(artifact["state_dict"])
         torch.save(artifact, work / "efficientnet.pth.tar")
         with ZipFile(archive_path) as archive:
             images = json.loads(archive.read("test/_annotations.coco.json"))["images"]
