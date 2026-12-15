@@ -1,6 +1,8 @@
-/* The Feather's MAX20303 camera power supply is on I2C1. */
+/* The Feather's MAX20303 camera power supply is on I2C1.
+ * Defer init until after the PMIC's 1.8 V rail settles (~180 ms after power-up). */
 &i2c1 {
     status = "okay";
+    zephyr,deferred-init;
     pinctrl-0 = <&i2c1_scl_p0_16 &i2c1_sda_p0_17>;
     pinctrl-names = "default";
 

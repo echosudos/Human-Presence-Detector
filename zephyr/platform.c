@@ -1,3 +1,4 @@
+#include <zephyr/device.h>
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/irq.h>
 #include <zephyr/kernel.h>
@@ -118,6 +119,18 @@ int Camera_Power(int on)
     };
     const uint8_t ldo2_data[] = {AP_DATA_OUT, on ? 1 : 0, LDO2_2V8};
     uint8_t response;
+    int64_t uptime = k_uptime_get();
+
+    /* MAX20303 1.8 V pull-up supply takes ~180 ms after cold power-up to settle. */
+    if (uptime < 200) {
+        k_msleep((int32_t)(200 - uptime));
+    }
+    if (!device_is_ready(pmic.bus)) {
+        int init_err = device_init(pmic.bus);
+        if (init_err && init_err != -EALREADY) {
+            return init_err;
+        }
+    }
     if (!i2c_is_ready_dt(&pmic)) {
         return -ENODEV;
     }
