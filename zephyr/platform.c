@@ -393,11 +393,23 @@ static void actuator_task_fn(void *p1, void *p2, void *p3)
     }
 }
 
+static void print_thread_stack_usage(const char *name, k_tid_t tid, size_t total)
+{
+    size_t unused = 0;
+    if (k_thread_stack_space_get(tid, &unused) == 0) {
+        size_t used = total - unused;
+        printf("  stack %-9s: %u / %u bytes used (%u free)\r\n",
+               name, (unsigned)used, (unsigned)total, (unsigned)unused);
+    }
+}
+
 static void logger_task_fn(void *p1, void *p2, void *p3)
 {
     ARG_UNUSED(p1);
     ARG_UNUSED(p2);
     ARG_UNUSED(p3);
+
+    uint32_t log_count = 0;
 
     for (;;) {
         log_msg_t msg;
@@ -415,6 +427,15 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
                (unsigned)msg.overruns,
                (unsigned)msg.deadline_misses,
                msg.deadline_miss ? " [DEADLINE MISS]" : "");
+
+        if ((++log_count % 25u) == 0u) {
+            printf("STACK HWM @seq=%u (dropped_logs=%u):\r\n",
+                   (unsigned)msg.seq_id, (unsigned)atomic_get(&dropped_logs));
+            print_thread_stack_usage("actuator", &actuator_thread, ACTUATOR_STACK_SIZE);
+            print_thread_stack_usage("sensor", &sensor_thread, SENSOR_STACK_SIZE);
+            print_thread_stack_usage("inference", &inference_thread, INFERENCE_STACK_SIZE);
+            print_thread_stack_usage("logger", &logger_thread, LOGGER_STACK_SIZE);
+        }
     }
 }
 
