@@ -154,6 +154,23 @@ static int peak_heatmap_score(void)
     return peak;
 }
 
+#ifdef __ZEPHYR__
+int detector_run_inference(const uint8_t *rgb565_frame)
+{
+    cnn_init();
+    for (unsigned i = 0; i < INPUT_PIXELS; ++i) {
+        CNN_INPUT[i] = camera_pixel(rgb565_frame + 2 * i);
+    }
+    infer();
+    return peak_heatmap_score();
+}
+
+void detector_halt_error(const char *stage, int code)
+{
+    stop_with_error(stage, code);
+}
+#endif
+
 int main(void)
 {
     platform_init();
@@ -162,6 +179,9 @@ int main(void)
     start_accelerator();
     int channel = start_camera();
 
+#ifdef __ZEPHYR__
+    platform_run_rtos(channel);
+#else
     for (;;) {
         cnn_init();
         load_camera_frame(channel);
@@ -173,4 +193,6 @@ int main(void)
                present ? "HUMAN PRESENT" : "NO HUMAN", peak, PRESENCE_THRESHOLD);
         platform_sleep_ms(FRAME_PAUSE_MS);
     }
+#endif
+    return 0;
 }
