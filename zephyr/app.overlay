@@ -1,3 +1,21 @@
+/* CFS 2.1.0 bundles Zephyr 4.2.0, whose MAX78000FTHR board DTS selects
+ * only SRAM2 (48K @ 0x20010000) as zephyr,sram and omits SRAM0. Upstream
+ * Zephyr (see boards/adi/max78000fthr/max78000fthr.dtsi @ 4.5) concatenates
+ * SRAM0+SRAM1 into a single 64K m4_sram @ 0x20000000. Without this the
+ * presence detector overflows RAM by ~10K at link time. */
+/ {
+    soc {
+        m4_sram: memory@20000000 {
+            compatible = "mmio-sram";
+            reg = <0x20000000 DT_SIZE_K(32 + 32)>;
+        };
+    };
+
+    chosen {
+        zephyr,sram = &m4_sram;
+    };
+};
+
 /* The Feather's MAX20303 camera power supply is on I2C1.
  * Defer init until after the PMIC's 1.8 V rail settles (~180 ms after power-up). */
 &i2c1 {
