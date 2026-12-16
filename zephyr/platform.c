@@ -5,6 +5,7 @@
 #include <zephyr/drivers/i2c.h>
 #include <zephyr/irq.h>
 #include <zephyr/kernel.h>
+#include <zephyr/linker/linker-defs.h>
 #include <zephyr/sys/atomic.h>
 
 #include "mxc.h"
@@ -49,7 +50,7 @@ typedef struct {
     uint32_t t_capture_start_cyc;
     uint32_t t_isr_cyc;
     uint32_t t_ready_cyc;
-    uint32_t t_infer_done_cyc;
+    uint32_t infer_us;
 } decision_msg_t;
 
 typedef struct {
@@ -316,6 +317,16 @@ static void sensor_task_fn(void *p1, void *p2, void *p3)
     }
 }
 
+/* Exclude camera capture and queue wait from RGB565-to-score latency. */
+static int timed_inference(const uint8_t *frame, uint32_t *elapsed_us)
+{
+    k_sem_reset(&cnn_done);
+    uint32_t start = k_cycle_get_32();
+    int peak = detector_run_inference(frame);
+    *elapsed_us = k_cyc_to_us_near32(k_cycle_get_32() - start);
+    return peak;
+}
+
 static void inference_task_fn(void *p1, void *p2, void *p3)
 {
     ARG_UNUSED(p1);
@@ -326,10 +337,8 @@ static void inference_task_fn(void *p1, void *p2, void *p3)
         frame_desc_t desc;
         k_msgq_get(&ready_frame_q, &desc, K_FOREVER);
 
-        /* Reset stale CNN completion before starting inference. */
-        k_sem_reset(&cnn_done);
-        int peak = detector_run_inference(frame_pool[desc.buf_idx]);
-        uint32_t t_infer_done = k_cycle_get_32();
+        uint32_t infer_us;
+        int peak = timed_inference(frame_pool[desc.buf_idx], &infer_us);
 
         /* Return buffer immediately after CNN input SRAM is loaded and run. */
         uint8_t buf_idx = desc.buf_idx;
@@ -343,7 +352,7 @@ static void inference_task_fn(void *p1, void *p2, void *p3)
             .t_capture_start_cyc = desc.t_capture_start_cyc,
             .t_isr_cyc = desc.t_isr_cyc,
             .t_ready_cyc = desc.t_ready_cyc,
-            .t_infer_done_cyc = t_infer_done,
+            .infer_us = infer_us,
         };
 
         if (k_msgq_put(&decision_q, &decision, K_NO_WAIT) != 0) {
@@ -381,7 +390,7 @@ static void actuator_task_fn(void *p1, void *p2, void *p3)
             .deadline_miss = miss,
             .release_to_led_us = rel_to_led_us,
             .isr_to_ready_us = k_cyc_to_us_near32(decision.t_ready_cyc - decision.t_isr_cyc),
-            .infer_us = k_cyc_to_us_near32(decision.t_infer_done_cyc - decision.t_ready_cyc),
+            .infer_us = decision.infer_us,
             .skipped_frames = (uint32_t)atomic_get(&skipped_frames),
             .overruns = (uint32_t)atomic_get(&overrun_count),
             .deadline_misses = (uint32_t)atomic_get(&deadline_miss_count),
@@ -403,13 +412,39 @@ static void print_thread_stack_usage(const char *name, k_tid_t tid, size_t total
     }
 }
 
+typedef struct {
+    uint64_t total_us;
+    uint32_t count;
+    uint32_t min_us;
+    uint32_t max_us;
+} latency_stats_t;
+
+static void record_latency(latency_stats_t *stats, uint32_t us)
+{
+    stats->min_us = stats->count ? MIN(stats->min_us, us) : us;
+    stats->max_us = MAX(stats->max_us, us);
+    stats->total_us += us;
+    stats->count++;
+}
+
+static void print_metrics(const char *source, const latency_stats_t *stats)
+{
+    unsigned mean = (stats->total_us + stats->count / 2) / stats->count;
+    printf("%s n=%u infer_mean_us=%u infer_min_us=%u infer_max_us=%u "
+           "ram_bytes=%u/%u flash_bytes=%u/%u\r\n",
+           source, (unsigned)stats->count, mean, (unsigned)stats->min_us,
+           (unsigned)stats->max_us, (unsigned)(uintptr_t)_image_ram_size,
+           CONFIG_SRAM_SIZE * 1024u, (unsigned)(uintptr_t)_flash_used,
+           CONFIG_FLASH_SIZE * 1024u);
+}
+
 static void logger_task_fn(void *p1, void *p2, void *p3)
 {
     ARG_UNUSED(p1);
     ARG_UNUSED(p2);
     ARG_UNUSED(p3);
 
-    uint32_t log_count = 0;
+    latency_stats_t stats = {0};
 
     for (;;) {
         log_msg_t msg;
@@ -428,7 +463,10 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
                (unsigned)msg.deadline_misses,
                msg.deadline_miss ? " [DEADLINE MISS]" : "");
 
-        if ((++log_count % 25u) == 0u) {
+        record_latency(&stats, msg.infer_us);
+        if (stats.count == 25) {
+            print_metrics("LIVE", &stats);
+            stats = (latency_stats_t){0};
             printf("STACK HWM @seq=%u (dropped_logs=%u):\r\n",
                    (unsigned)msg.seq_id, (unsigned)atomic_get(&dropped_logs));
             print_thread_stack_usage("actuator", &actuator_thread, ACTUATOR_STACK_SIZE);
