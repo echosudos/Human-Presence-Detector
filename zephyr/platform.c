@@ -21,10 +21,40 @@
 #define INFERENCE_PRIO  3
 #define LOGGER_PRIO     7
 
-#define ACTUATOR_STACK_SIZE   1024
-#define SENSOR_STACK_SIZE     1536
-#define INFERENCE_STACK_SIZE  1536
-#define LOGGER_STACK_SIZE     2048
+#define ACTUATOR_STACK_SIZE   416
+#define SENSOR_STACK_SIZE     616
+#define INFERENCE_STACK_SIZE  616
+#define LOGGER_STACK_SIZE     824
+
+#define CONFIRM_FRAMES 5
+
+enum occupancy { PRESENCE_PENDING, PRESENCE_EMPTY, PRESENCE_OCCUPIED };
+
+struct presence_filter {
+    enum occupancy state;
+    enum occupancy candidate;
+    uint8_t streak;
+    uint32_t first_release_cyc;
+};
+
+/* Only the inference task updates this state, once per processed frame. */
+static bool update_presence(struct presence_filter *filter, int peak, uint32_t release_cyc)
+{
+    enum occupancy raw = peak >= PRESENCE_THRESHOLD ? PRESENCE_OCCUPIED : PRESENCE_EMPTY;
+    if (raw != filter->candidate) {
+        filter->candidate = raw;
+        filter->first_release_cyc = release_cyc;
+        filter->streak = 1;
+    } else if (filter->streak < CONFIRM_FRAMES) {
+        filter->streak++;
+    }
+
+    if (filter->streak == CONFIRM_FRAMES && raw != filter->state) {
+        filter->state = raw;
+        return true;
+    }
+    return false;
+}
 
 /* One outstanding inference and one frame at most. A completion is remembered
  * even when its interrupt arrives before the waiting thread blocks. */
@@ -37,7 +67,6 @@ typedef struct {
     uint8_t buf_idx;
     uint32_t seq_id;
     uint32_t t_release_cyc;
-    uint32_t t_capture_start_cyc;
     uint32_t t_isr_cyc;
     uint32_t t_ready_cyc;
 } frame_desc_t;
@@ -45,9 +74,11 @@ typedef struct {
 typedef struct {
     uint32_t seq_id;
     int peak;
-    bool present;
+    enum occupancy state;
+    uint8_t streak;
+    bool confirmed_now;
     uint32_t t_release_cyc;
-    uint32_t t_capture_start_cyc;
+    uint32_t first_release_cyc;
     uint32_t t_isr_cyc;
     uint32_t t_ready_cyc;
     uint32_t infer_us;
@@ -56,8 +87,10 @@ typedef struct {
 typedef struct {
     uint32_t seq_id;
     int peak;
-    bool present;
+    enum occupancy state;
+    uint8_t streak;
     bool deadline_miss;
+    uint32_t confirm_us;
     uint32_t release_to_led_us;
     uint32_t isr_to_ready_us;
     uint32_t infer_us;
@@ -82,6 +115,7 @@ static struct k_thread actuator_thread;
 static struct k_thread sensor_thread;
 static struct k_thread inference_thread;
 static struct k_thread logger_thread;
+static k_tid_t main_thread;
 
 static int cam_channel = -1;
 static volatile uint32_t scheduled_release_cyc;
@@ -272,7 +306,6 @@ static void sensor_task_fn(void *p1, void *p2, void *p3)
         atomic_set(&capture_busy, 1);
         /* Discard any stale frame-end completion before starting a new capture. */
         k_sem_reset(&frame_done);
-        uint32_t t_cap_start = k_cycle_get_32();
 
         int status = camera_start_capture_image();
         if (status != STATUS_OK) {
@@ -305,7 +338,6 @@ static void sensor_task_fn(void *p1, void *p2, void *p3)
             .buf_idx = buf_idx,
             .seq_id = ++seq_id,
             .t_release_cyc = t_release,
-            .t_capture_start_cyc = t_cap_start,
             .t_isr_cyc = last_frame_isr_cyc,
             .t_ready_cyc = t_ready,
         };
@@ -333,6 +365,7 @@ static void inference_task_fn(void *p1, void *p2, void *p3)
     ARG_UNUSED(p2);
     ARG_UNUSED(p3);
 
+    struct presence_filter filter = {0};
     for (;;) {
         frame_desc_t desc;
         k_msgq_get(&ready_frame_q, &desc, K_FOREVER);
@@ -344,12 +377,15 @@ static void inference_task_fn(void *p1, void *p2, void *p3)
         uint8_t buf_idx = desc.buf_idx;
         k_msgq_put(&free_buf_q, &buf_idx, K_FOREVER);
 
+        bool confirmed = update_presence(&filter, peak, desc.t_release_cyc);
         decision_msg_t decision = {
             .seq_id = desc.seq_id,
             .peak = peak,
-            .present = (peak >= PRESENCE_THRESHOLD),
+            .state = filter.state,
+            .streak = filter.streak,
+            .confirmed_now = confirmed,
             .t_release_cyc = desc.t_release_cyc,
-            .t_capture_start_cyc = desc.t_capture_start_cyc,
+            .first_release_cyc = filter.first_release_cyc,
             .t_isr_cyc = desc.t_isr_cyc,
             .t_ready_cyc = desc.t_ready_cyc,
             .infer_us = infer_us,
@@ -374,7 +410,7 @@ static void actuator_task_fn(void *p1, void *p2, void *p3)
         decision_msg_t decision;
         k_msgq_get(&decision_q, &decision, K_FOREVER);
 
-        platform_set_presence(decision.present);
+        platform_set_presence(decision.state == PRESENCE_OCCUPIED);
         uint32_t t_led = k_cycle_get_32();
 
         uint32_t rel_to_led_us = k_cyc_to_us_near32(t_led - decision.t_release_cyc);
@@ -386,7 +422,10 @@ static void actuator_task_fn(void *p1, void *p2, void *p3)
         log_msg_t log_msg = {
             .seq_id = decision.seq_id,
             .peak = decision.peak,
-            .present = decision.present,
+            .state = decision.state,
+            .streak = decision.streak,
+            .confirm_us = decision.confirmed_now
+                ? k_cyc_to_us_near32(t_led - decision.first_release_cyc) : 0,
             .deadline_miss = miss,
             .release_to_led_us = rel_to_led_us,
             .isr_to_ready_us = k_cyc_to_us_near32(decision.t_ready_cyc - decision.t_isr_cyc),
@@ -450,8 +489,14 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
         log_msg_t msg;
         k_msgq_get(&log_q, &msg, K_FOREVER);
 
-        printf("%s  seq=%u peak=%d thr=%d lat_us=%u (isr_ready=%u infer=%u) skip=%u ovr=%u miss=%u%s\r\n",
-               msg.present ? "HUMAN PRESENT" : "NO HUMAN",
+        static const char *const states[] = {
+            [PRESENCE_PENDING] = "PENDING",
+            [PRESENCE_EMPTY] = "NO HUMAN",
+            [PRESENCE_OCCUPIED] = "HUMAN PRESENT",
+        };
+        printf("%s  seq=%u peak=%d thr=%d lat_us=%u (isr_ready=%u infer=%u) skip=%u ovr=%u miss=%u"
+               " raw=%d streak=%u/%u confirm_us=%u%s\r\n",
+               states[msg.state],
                (unsigned)msg.seq_id,
                msg.peak,
                PRESENCE_THRESHOLD,
@@ -461,6 +506,9 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
                (unsigned)msg.skipped_frames,
                (unsigned)msg.overruns,
                (unsigned)msg.deadline_misses,
+               msg.peak >= PRESENCE_THRESHOLD,
+               (unsigned)msg.streak, CONFIRM_FRAMES,
+               (unsigned)msg.confirm_us,
                msg.deadline_miss ? " [DEADLINE MISS]" : "");
 
         record_latency(&stats, msg.infer_us);
@@ -473,6 +521,7 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
             print_thread_stack_usage("sensor", &sensor_thread, SENSOR_STACK_SIZE);
             print_thread_stack_usage("inference", &inference_thread, INFERENCE_STACK_SIZE);
             print_thread_stack_usage("logger", &logger_thread, LOGGER_STACK_SIZE);
+            print_thread_stack_usage("main", main_thread, CONFIG_MAIN_STACK_SIZE);
         }
     }
 }
@@ -480,6 +529,7 @@ static void logger_task_fn(void *p1, void *p2, void *p3)
 void platform_run_rtos(int camera_channel)
 {
     cam_channel = camera_channel;
+    main_thread = k_current_get();
 
     for (uint8_t i = 0; i < NUM_FRAME_BUFFERS; ++i) {
         k_msgq_put(&free_buf_q, &i, K_FOREVER);

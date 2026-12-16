@@ -1,6 +1,6 @@
 # MAX78000FTHR human presence detector
 
-The Feather captures a frame, scores it with its CNN accelerator, and makes one decision. **Green LED on** means the last camera frame reached the presence threshold. **Green LED off** means an empty decision, startup, or a stopped detector. UART distinguishes those states. The LED holds its state between frames. The application runs under Zephyr on the Cortex-M4.
+The Feather scores a camera frame every 200 ms under Zephyr on the Cortex-M4. **Five consecutive human predictions** turn the green LED on. Five consecutive empty predictions turn it off. Mixed predictions hold the last confirmed state. The LED starts off and UART reports `PENDING` until the first confirmation. A camera or CNN failure turns the LED off immediately.
 
 ## Build, flash and monitor
 
@@ -25,8 +25,10 @@ tio -b 115200 /dev/ttyACM0
 Use the Feather device printed by `tio -l` or `cfs ports` if its name differs. The console uses 115200 baud, 8 data bits, no parity, 1 stop bit and no flow control. Many Linux systems also provide a stable DAPLink name under `/dev/serial/by-id/`.
 
 1. Press RESET with tio open. Look for the Zephyr boot banner, the detector name, and `CNN self-test passed`. The startup check runs before the first camera decision.
-2. Aim the onboard camera lens at yourself. A line such as `HUMAN PRESENT  peak=38 threshold=15` should coincide with the green LED turning on. Step away. A line such as `NO HUMAN  peak=12 threshold=15` should turn it off. These numbers illustrate the format.
+2. Aim the camera at yourself and watch for `raw=1` (peak ≥ 15). At `streak=5/5` the log should show `HUMAN PRESENT` and the LED should light. Step away and watch for five consecutive `raw=0` predictions to confirm `NO HUMAN`. Each opposite prediction restarts the streak at one.
 3. In tio, press **Ctrl+T**, release, then **?** for help or **q** to quit. To record a session, start it with `tio -b 115200 -L --log-file presence-uart.log /dev/ttyACM0`.
+
+`lat_us` measures each frame from the capture timer callback through the LED write, including writes that hold the current state. The 200 ms deadline applies to this interval. On the initial confirmation and each state change, `confirm_us` measures from the first matching frame's timer callback through the fifth frame's LED write. Four 200 ms periods add about 800 ms to that fifth frame's latency. Other frames report `confirm_us=0`.
 
 ## Change sensitivity, model or code
 
