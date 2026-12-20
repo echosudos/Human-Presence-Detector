@@ -88,3 +88,58 @@ Our reference run scored **79/91 correct (86.81% accuracy, 92.94% human F1)**. I
 The bundled [test archive](benchmark/test.zip) contains only the original test images and COCO annotations from [MAX v3](https://universe.roboflow.com/project-uxxni/max-enqsz), provided by a Roboflow user under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 Restore normal operation with `west flash -d build/rtos --verify`. Use that build for the deployed firmware’s memory footprint.
+
+## Reproduce the model
+
+[training/](training/) includes the original ADI ImageNet EfficientNetV2 weights, the full MAX v3 COCO dataset, the FOMO trainer and the released detector checkpoint. See [training sources and licenses](training/SOURCES.md). Leave the ZIP intact. Training and the basic verification command run without a board, CFS or another repository.
+
+### Set up Python
+
+From the repository root, create a fresh Python 3.11 environment. In Bash or Zsh, run
+
+```sh
+python3.11 -m venv .venv
+source .venv/bin/activate
+```
+
+For the **RX 9060 XT** on Linux with a [compatible AMD driver](https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.1/docs/compatibility/compatibilityrad/native_linux/native_linux_compatibility.html), install the [ROCm 7.1 wheel](https://download.pytorch.org/whl/rocm7.1/torch/).
+
+```sh
+python -m pip install torch==2.12.0 --index-url https://download.pytorch.org/whl/rocm7.1
+```
+
+On a CPU-only machine, replace `rocm7.1` with `cpu` in that command.
+
+Then install the remaining dependencies and check the released model.
+
+```sh
+python -m pip install -r training/requirements.txt
+python training/verify.py
+```
+
+The CPU check runs the released checkpoint on all 91 test images and checks the checkpoint, all 9,828 signed heatmap values and the five firmware model files against the release hashes. Expect **79/91 correct at threshold 15**.
+
+### Train from ADI weights
+
+```sh
+python training/train.py
+```
+
+1. Fine-tune the ADI backbone with a FOMO detection head for 50 epochs at a base learning rate of 0.001.
+2. Load the best deep checkpoint from step 1, narrow the stem to 16 channels, add five refinement layers and fine-tune for 50 epochs at 0.00035.
+
+Both stages use 96 × 72 inputs, white-balance augmentation and 8-bit quantization-aware training. Validation selects the checkpoint and threshold.
+
+The trainer prioritizes the **RX 9060 XT** and prints the selected device at startup. If ROCm cannot see it, the trainer falls back to CPU. Pass `--device gpu` to require a GPU and stop if none is available. Other GPUs require your own PyTorch setup and `--device gpu`.
+
+For a quick setup test, run `python training/train.py --epochs 1 --output build/smoke`. The full run saves the final `integer_model.pt`, `metrics.json` and `test_heatmaps.npy` in `build/training/efficientnet_large/`. Use a fresh `--output` directory for each repeat.
+
+### Compare a checkpoint with the firmware
+
+With CFS 2.1.0 and its **CFS AI tools** installed on Linux, regenerate the released CNN in a temporary directory and compare all five generated files with this checkout.
+
+```sh
+python training/verify.py --sdk /path/to/cfs/2.1.0
+```
+
+Append `--checkpoint build/training/efficientnet_large/integer_model.pt` to compare your own run. Retraining can produce different weights, thresholds and scores across systems. Neither command modifies the firmware or flashes the board.

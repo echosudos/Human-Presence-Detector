@@ -1,0 +1,4 @@
+# Install the ROCm or CPU build of PyTorch first, as described in the root README.
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+PyYAML==6.0.5
