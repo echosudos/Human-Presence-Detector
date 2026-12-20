@@ -2,45 +2,89 @@
 
 The Feather scores a camera frame every 200 ms under Zephyr on the Cortex-M4. **Five consecutive human predictions** turn the green LED on. Five consecutive empty predictions turn it off. Mixed predictions hold the last confirmed state. The LED starts off and UART reports `PENDING` until the first confirmation. A camera or CNN failure turns the LED off immediately.
 
-## Build, flash and monitor
+## Prerequisites
 
-From the firmware checkout on this computer, run:
+- A MAX78000FTHR with its OV7692 camera and a USB data cable.
+- **Zephyr 4.2.0 from Analog Devices CodeFusion Studio (CFS) 2.1.0**, the version tested with this project. Install the Zephyr workspace, Arm Zephyr SDK, and MAX SDK (MSDK) for the camera drivers.
+- West, CMake, Ninja, the device tree compiler (`dtc`), and ADI OpenOCD. The tested CFS installation includes all except Ninja.
+- A serial monitor. The example uses pySerial from CFS Python.
+
+## Build
+
+The trained model is included. From the repository root, use a terminal configured for CFS with `ZEPHYR_BASE` pointing to `<CFS>/SDK/zephyr/zephyr` and `ZEPHYR_SDK_INSTALL_DIR` to `<CFS>/Tools/zephyr-sdk`.
+
+In Bash or Zsh, you can use the included setup script. Replace the example path with the CFS installation directory containing `SDK` and `Tools`.
 
 ```sh
-cd ~/Documents/COE197/Human-Presence-Detector
+export CFS="$(realpath /path/to/cfs/2.1.0)"
 source zephyr/cfs-env.sh
-west build -b max78000fthr/max78000/m4 -d build/rtos zephyr
 ```
 
-This selects the large v3 EfficientNetV2, a 96 × 72 RGB565 input and the validation-selected signed threshold of **15** in a new default build directory. The trained accelerator sources are in Git. Building this image requires CodeFusion Studio 2.1.0 with its Zephyr and MAX SDKs. Python model training and a GPU are only needed for model development. The flash image is `build/rtos/zephyr/zephyr.hex` and the debugger uses `zephyr.elf` beside it.
+Build for the Cortex-M4. The cache path keeps build files in the checkout even when the SDK is read-only. In shells without `$PWD`, substitute the absolute path to the repository.
 
-Connect a data cable to the Feather’s **DAPLink** USB connector. Flash and verify the default build, then open UART.
+```sh
+west build -b max78000fthr/max78000/m4 -d build/rtos zephyr -- -DUSER_CACHE_DIR="$PWD/build/zephyr-cache"
+```
+
+## Flash
+
+Connect the cable to the Feather’s **DAPLink** USB connector, then flash and verify the firmware.
 
 ```sh
 west flash -d build/rtos --verify
-tio -l
-tio -b 115200 /dev/ttyACM0
 ```
 
-Use the Feather device printed by `tio -l` or `cfs ports` if its name differs. The console uses 115200 baud, 8 data bits, no parity, 1 stop bit and no flow control. Many Linux systems also provide a stable DAPLink name under `/dev/serial/by-id/`.
+## Monitor
 
-1. Press RESET with tio open. Look for the Zephyr boot banner, the detector name, and `CNN self-test passed`. The startup check runs before the first camera decision.
-2. Aim the camera at yourself and watch for `raw=1` (peak ≥ 15). At `streak=5/5` the log should show `HUMAN PRESENT` and the LED should light. Step away and watch for five consecutive `raw=0` predictions to confirm `NO HUMAN`. Each opposite prediction restarts the streak at one.
-3. In tio, press **Ctrl+T**, release, then **?** for help or **q** to quit. To record a session, start it with `tio -b 115200 -L --log-file presence-uart.log /dev/ttyACM0`.
+Open the DAPLink serial port at **115200 baud, 8N1, no flow control**. This command lists the ports and prompts you to select one.
 
-`lat_us` measures each frame from the capture timer callback through the LED write, including writes that hold the current state. The 200 ms deadline applies to this interval. On the initial confirmation and each state change, `confirm_us` measures from the first matching frame's timer callback through the fifth frame's LED write. Four 200 ms periods add about 800 ms to that fifth frame's latency. Other frames report `confirm_us=0`.
+```sh
+python -m serial.tools.miniterm - 115200
+```
 
-## Change sensitivity, model or code
+Press **RESET** and look for `CNN self-test passed`. Aim the camera at yourself, then step away. Watch `streak=5/5` confirm `HUMAN PRESENT` or `NO HUMAN`. Press **Ctrl+]** to exit miniterm.
 
-| Task | Where to start |
-| --- | --- |
-| Adjust sensitivity | Edit `PRESENCE_THRESHOLD` in [model/presence_output.h](model/presence_output.h), then repeat the build and flash commands. Lower values admit weaker detections. The valid range is −128 to 127. |
-| Understand or change the decision, LED, camera or UART | Follow one frame through the [firmware walkthrough](docs/firmware.md). It includes the file map, timing, pin behavior, and error messages. |
-| Switch to the previous deep model or another EfficientNet | Follow the [model switching guide](docs/models.md). Each Zephyr build uses its own directory. |
-| Train, inspect heatmaps or test personal photos | Open `docs/human-presence.md` in the sibling Faster-Objects-More-Objects-PyTorch repository. |
+## On-board metrics
 
-Both `west build` and `west flash` remember the model configured in each build directory. Keep `build/rtos` for the default image and `build/rtos-wide` for the candidate. After a shell restart, source `zephyr/cfs-env.sh` again.
+Close the serial monitor. From the repository root, use a separate Python 3 environment for the measurement scripts. Keep the CFS terminal for West commands.
 
-## Earlier bare-metal build
+```sh
+python -m pip install -r benchmark/requirements.txt
+python -m serial.tools.list_ports
+```
 
-`cfs build --profile release` builds the same decision loop with the MSDK timing functions and the checked-in model. Its output is `build/release/human-presence.elf`. `cfs run --profile release --monitor --port /dev/ttyACM0` flashes that bare-metal image. Use the West commands above for the RTOS requirement.
+Replace `PORT` with the DAPLink serial port, such as `/dev/ttyACM0` or `COM3`. **Press RESET when each script prompts you.** Each run saves the UART log and CSV files in a new folder under `build/measurements/`.
+
+### Live timing and memory
+
+With the normal `build/rtos` firmware flashed, record 150 camera frames (about 30 seconds).
+
+```sh
+python benchmark/live.py PORT
+```
+
+- `live.csv` records inference time and the time from each accepted timer release to the LED write, in microseconds. A nonzero `confirm_us` spans the first release of a matching streak through the fifth frame’s LED write.
+- Every 25 frames, `LIVE` reports reserved CPU RAM and flash in bytes used/total. `stacks.csv` records each thread’s peak stack use.
+
+### Held-out accuracy and inference latency
+
+In the CFS terminal, build and flash the replay firmware separately.
+
+```sh
+west build -b max78000fthr/max78000/m4 -d build/benchmark zephyr -- -DPRESENCE_BENCHMARK=ON -DUSER_CACHE_DIR="$PWD/build/zephyr-cache"
+west flash -d build/benchmark --verify
+```
+
+In the Python environment, start the replay. It takes about two minutes.
+
+```sh
+python benchmark/replay.py PORT
+```
+
+The script sends labeled 96 × 72 RGB565 frames over UART. The board scores each image independently before the five-frame LED filter. Inference timing excludes UART transfer. Check `TEST` for accuracy, confusion counts and latency. The script reports human F1 and peak location metrics, and saves per-image results in `held-out.csv`.
+
+Our reference run scored **79/91 correct (86.81% accuracy, 92.94% human F1)**. It missed 9 of 88 occupied images and flagged all 3 empty images as occupied.
+
+The bundled [test archive](benchmark/test.zip) contains only the original test images and COCO annotations from [MAX v3](https://universe.roboflow.com/project-uxxni/max-enqsz), provided by a Roboflow user under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+Restore normal operation with `west flash -d build/rtos --verify`. Use that build for the deployed firmware’s memory footprint.

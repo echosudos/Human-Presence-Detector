@@ -30,6 +30,9 @@
 #include "presence.h"
 #include "platform.h"
 #include <sampledata.h>
+#ifdef PRESENCE_BENCHMARK
+#include "benchmark/replay.h"
+#endif
 
 // Each aligned input word carries one centered RGB pixel in accelerator SRAM.
 #define CNN_INPUT ((volatile uint32_t *)0x50400000u)
@@ -155,6 +158,19 @@ static int peak_heatmap_score(void)
 }
 
 #ifdef __ZEPHYR__
+#ifdef PRESENCE_BENCHMARK
+/* Replay reads the first matching cell after the timed inference call. */
+unsigned detector_peak_index(int peak)
+{
+    for (unsigned i = 0; i < HEATMAP_CELLS; ++i) {
+        if (signed_cell(heatmap[i]) == peak) {
+            return i;
+        }
+    }
+    return HEATMAP_CELLS;
+}
+#endif
+
 int detector_run_inference(const uint8_t *rgb565_frame)
 {
     cnn_init();

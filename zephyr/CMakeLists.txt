@@ -1,4 +1,9 @@
 cmake_minimum_required(VERSION 3.20.0)
+option(PRESENCE_BENCHMARK "Accept labeled test frames over UART at boot" OFF)
+if(PRESENCE_BENCHMARK)
+  list(APPEND EXTRA_CONF_FILE "${CMAKE_CURRENT_SOURCE_DIR}/../benchmark/benchmark.conf")
+endif()
+
 find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
 project(human_presence)
 
@@ -26,6 +31,10 @@ target_include_directories(app PRIVATE ${PRESENCE_MODEL_DIR} .. ${camera}
 target_compile_definitions(app PRIVATE CAMERA_OV7692)
 target_sources(app PRIVATE ../main.c platform.c ../cnn_runtime.c
   ${camera}/camera.c ${camera}/sccb.c ${camera}/ov7692.c)
+if(PRESENCE_BENCHMARK)
+  target_sources(app PRIVATE ../benchmark/replay.c)
+  target_compile_definitions(app PRIVATE PRESENCE_BENCHMARK)
+endif()
 
 # Only the ADI sources need these board hooks. Zephyr owns SysTick and the NVIC.
 set_source_files_properties(${camera}/camera.c ../cnn_runtime.c PROPERTIES
